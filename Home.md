@@ -1,1 +1,51 @@
-Welcome to the budu wiki!
+# 부두(Budu) 기술 · 보안 위키
+
+<strong>부두(Budu)</strong>는 부산항 해운·물류 업무를 수행하는 AI 에이전트를 위한 **비수탁 솔라나(Solana) 지출 통제 지갑**과 **x402 데이터 게이트웨이(`budu-port`)** 프로젝트입니다.
+
+AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, **개인키는 사용자 기기 밖으로 나가지 않고, AI나 로컬 설정 파일이 외부에서 조작되더라도 승인·한도·금고 상한을 넘을 수 없도록** 설계했습니다.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dinggi5/budu/main/.github/readme/architecture.svg" width="100%" alt="부두 시스템 아키텍처" />
+</p>
+
+---
+
+## 대상별 읽기 안내
+
+| 누구인가요? | 추천 순서 |
+| :--- | :--- |
+| **보안 검토자 · 심사위원** | [보안 모델 · 다층 방어 · 한계](Security-Model) → [공격 시나리오 테스트 (B01–B19)](Security-Test-Matrix) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) |
+| **기업 도입 · 감사 담당자** | [Squads v4 온체인 금고](Squads-v4-Vault) → [위임장 · 원천 증빙 · X25519 · 웹 검증기](Identity-Verification-and-Privacy) → [부두 웹 검증기 직접 열기](https://dinggi5.github.io/budu/) |
+| **개발자 · 기여자** | [시스템 아키텍처 & 신뢰 경계](Architecture) → [x402 결제 · 시뮬레이션 · 정산](x402-Payment-and-Settlement) → [개발 · CI 검증 · 배포 및 서명](Build-and-Release) |
+
+---
+
+## 문서 목차
+
+### 아키텍처 & 프로토콜
+- [**시스템 아키텍처 & 신뢰 경계**](Architecture) — 3개 프로세스 분리(`Budu.app` · `budu-mcp` · `budu-port`), 결제 수명주기 시퀀스, 코드베이스 모듈 지도, `~/.budu/` 파일 명세
+- [**x402 결제 · 시뮬레이션 · 정산**](x402-Payment-and-Settlement) — Solana v0 메시지 4명령 손 직렬화, 서명 전 `simulateTransaction` 잔액 변화 대조, 성공 후 정산(Pay-on-Success), 응답 캐시, 온체인 정산 확정 규칙
+- [**Squads v4 온체인 금고**](Squads-v4-Vault) — 페이실리테이터 실측에 따른 «금고 → 운영 지갑 충전» 설계, Vault PDA / `SpendingLimit` Borsh 직렬화 및 역파서 검증
+
+### 보안 & 검증
+- [**보안 모델 · 다층 방어 · 한계**](Security-Model) — 주체별 위협 모델, 설정 보호(`seal.rs` · `wallet.enc` v4 AAD), 상시 안전장치(연타 차단 · 주소 고정 · 유사 주소 경고 · 외부 응답 출처 추적), 현재 v1.5.3에 남아 있는 8가지 한계
+- [**공격 시나리오 테스트 (B01–B19)**](Security-Test-Matrix) — 공격 경로별 기대 결과 · 구현 코드 · 자동 테스트 매핑 및 CI 551건 재현 방법
+
+### 신원 · 감사 · 프라이버시
+- [**위임장 · 원천 증빙 · X25519 · 웹 검증기**](Identity-Verification-and-Privacy) — 에이전트 Ed25519 키, Solana Offchain Message v0 위임장·조달 영수증, 원천 API `source_hash`·`verify_url`, 기밀 데이터 솔트 SHA-256 / X25519 암호화 첨부, 무서버 웹 검증기(`Budu Verify`) 9항목 및 `did:web` 회사 도메인 증명
+
+### 실증 & 운영
+- [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs) — 실제 Solana Mainnet x402 결제 TX, Devnet Squads v4 금고·`SpendingLimit` 생성 TX, 1클릭 웹 검증 링크 및 `curl` 재현 명령
+- [**개발 · CI 검증 · 배포 및 서명**](Build-and-Release) — `npm run check` 파이프라인, macOS Apple Developer ID 서명·공증, Windows NSIS 빌드·코드 서명 정책, 앱 내 자동 업데이트, `budu-port` Docker 배포
+
+---
+
+## 핵심 지표 (v1.5.3 기준)
+
+| 항목 | 현황 |
+| :--- | :--- |
+| **지원 플랫폼** | macOS (Apple Silicon · Developer ID 서명 및 Apple 공증 완료) · Windows (x64 · NSIS 설치본, SignPath 코드 서명 심사 대기 중) |
+| **결제 표준** | `x402` V2 · Solana `exact` · USDC (SPL Token) · SOL/SPL/Token-2022 직접 송금 |
+| **자동화 검사** | 오프라인 CI 자동 테스트 **551건 통과** (macOS · Windows 러너 매 커밋 검증) |
+| **웹 검증기** | 무서버 정적 페이지 ([`dinggi5.github.io/budu`](https://dinggi5.github.io/budu/)) · 9항목 판정 · Rust 정답 벡터 교차 테스트 23건 통과 |
+| **라이선스** | [MIT License](https://github.com/dinggi5/budu/blob/main/LICENSE) |
