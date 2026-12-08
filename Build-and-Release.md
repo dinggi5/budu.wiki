@@ -80,7 +80,7 @@ Windows 설치본(`Budu-<버전>-x64-setup.exe`)과 체크섬(`.sha256`)은 [`.g
 
 ## 4. `budu-port` x402 데이터 게이트웨이 배포
 
-부산항 데이터(`/wave`, `/tide`, `/congestion`, `/busan-arrival-brief`)를 x402로 판매하는 게이트웨이([`packages/budu-port/`](https://github.com/dinggi5/budu/tree/main/packages/budu-port))는 Docker 컨테이너로 바로 배포할 수 있습니다.
+부산항 공공 원본 3종(`/wave`, `/tide`, `/congestion` · 무료 `0 USDC`)과 가공 입항·체선 브리핑(`/busan-arrival-brief` · `0.06 USDC`)을 제공하는 게이트웨이([`packages/budu-port/`](https://github.com/dinggi5/budu/tree/main/packages/budu-port))는 Docker 컨테이너 및 Google Cloud Run 상시 HTTPS 환경으로 배포할 수 있습니다.
 
 ```bash
 docker build -t budu-port ./packages/budu-port

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 396" width="860" height="396" role="img" aria-label="Kura에서 부두(Budu) v1.6.0까지의 개발 여정">
-  <title>Kura에서 부두(Budu) v1.6.0까지의 개발 여정</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 396" width="860" height="396" role="img" aria-label="Kura에서 부두(Budu) v1.7까지의 개발 과정">
+  <title>Kura에서 부두(Budu) v1.7까지의 개발 과정</title>
   <defs>
     <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#004B95" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -87,8 +87,8 @@
 
   <!-- Row 2 · Stage 6 (Primary Brand Blue Hero Card) -->
   <rect x="588" y="276" width="248" height="98" rx="14" fill="#004B95"/>
-  <text x="712" y="301" text-anchor="middle" class="font eyebrow-white">6단계 · v1.6.0</text>
-  <text x="712" y="324" text-anchor="middle" class="font title-white">상업화 기반 · 공식 위키</text>
-  <text x="712" y="344" text-anchor="middle" class="font sub-white">수수료 10% 원장 · 데이터 디렉터리</text>
-  <text x="712" y="360" text-anchor="middle" class="font sub-white">무역 경비 ERP 전표 · CI 562건</text>
+  <text x="712" y="301" text-anchor="middle" class="font eyebrow-white">6단계 · v1.6 – v1.7</text>
+  <text x="712" y="324" text-anchor="middle" class="font title-white">상업화 · Cloud Run 상시 운영</text>
+  <text x="712" y="344" text-anchor="middle" class="font sub-white">수수료 원장 · 디렉터리 · 무역 ERP</text>
+  <text x="712" y="360" text-anchor="middle" class="font sub-white">공공 3종 무료 분리 · 공식 위키</text>
 </svg>

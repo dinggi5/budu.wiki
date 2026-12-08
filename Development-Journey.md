@@ -1,6 +1,6 @@
 # 개발 과정 (Development Journey)
 
-<strong>부두(Budu)</strong>는 2026년 5월 말 `x402` 프로토콜에 대한 관심으로 시작해 반년간 개발해 온 로컬 AI 지갑 [**Kura (`dinggi5/kura`)**](https://github.com/dinggi5/kura)를 원천으로 삼아, 2026년 11월 공모전을 계기로 **Solana 기반 부산항 해운·물류 무역 특화 지출 통제 인프라**로 재설계·확장해 <strong><code>v1.6.0</code></strong>까지 만든 오픈소스 프로젝트입니다.
+<strong>부두(Budu)</strong>는 2026년 5월 말 `x402` 프로토콜에 대한 관심으로 시작해 반년간 개발해 온 로컬 AI 지갑 [**Kura (`dinggi5/kura`)**](https://github.com/dinggi5/kura)를 원천으로 삼아, 2026년 11월 공모전을 계기로 **Solana 기반 부산항 해운·물류 무역 특화 지출 통제 인프라**로 재설계·확장해 <strong><code>v1.7</code></strong>까지 만든 오픈소스 프로젝트입니다.
 
 `Kura`에서 출발해 부산항 무역 특화로 방향을 잡은 배경, 버전별 개발 흐름, 그리고 개발 도중 실측과 시행착오로 내린 주요 설계 결정을 정리합니다.
 
@@ -30,13 +30,13 @@
 
 ---
 
-## 2. 개발 흐름 (`Kura` → `v1.6.0`)
+## 2. 개발 흐름 (`Kura` → `v1.7`)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/dinggi5/budu/images/development-journey.svg" width="100%" alt="Kura에서 부두(Budu) v1.6.0까지의 개발 과정" />
+  <img src="https://raw.githubusercontent.com/wiki/dinggi5/budu/images/development-journey.svg" width="100%" alt="Kura에서 부두(Budu) v1.7까지의 개발 과정" />
 </p>
 
-전체 24개 정식 태그 릴리스의 주요 변화입니다. 각 버전 링크에서 당시 릴리스 노트와 배포 파일을 확인할 수 있습니다.
+정식 태그 릴리스(`v1.0.0` → `v1.6.0`)와 최신 `v1.7`(`main`)의 주요 변화입니다. 각 버전 링크에서 당시 릴리스 노트와 배포 파일을 확인할 수 있습니다.
 
 | 버전&nbsp;·&nbsp;날짜 | 핵심 변화 |
 | :--- | :--- |
@@ -50,6 +50,7 @@
 | [**`v1.5.0`**](https://github.com/dinggi5/budu/releases/tag/v1.5.0)&nbsp;–&nbsp;[**`v1.5.1`**](https://github.com/dinggi5/budu/releases/tag/v1.5.1)<br><sub>12.08</sub> | Windows 정식 지원·CI 매트릭스·NSIS 설치본 자동 빌드, SignPath 코드 서명 신청, 보유 SPL·Token-2022(PYUSD·USDG) fail-closed 송금, Ed25519 서명 검증 앱 내 자동 업데이트([`updater.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/updater.rs)) |
 | [**`v1.5.2`**](https://github.com/dinggi5/budu/releases/tag/v1.5.2)&nbsp;–&nbsp;[**`v1.5.3`**](https://github.com/dinggi5/budu/releases/tag/v1.5.3)<br><sub>12.08</sub> | 서명 전 동일 슬롯 시뮬레이션([`simulate.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/simulate.rs)), 성공 후 정산(`Pay-on-Success`), 원천 메타 영수증(`source_hash` · `verify_url`), X25519·SHA-256 기밀 첨부([`biz_memo.rs`](https://github.com/dinggi5/budu/blob/main/packages/budu-shared/src/biz_memo.rs)) 및 검증기 9항목 복호화, **Solana Mainnet x402 실결제 및 Squads v4 금고 실충전 완료** |
 | [**`v1.6.0`**](https://github.com/dinggi5/budu/releases/tag/v1.6.0)<br><sub>12.08</sub> | `budu-port` x402 수수료(10%) 원장·공급사 정산([`ledger.mjs`](https://github.com/dinggi5/budu/blob/main/packages/budu-port/lib/ledger.mjs)), 무역·항만 데이터 디렉터리([`directory.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/directory.rs)), 선박·항차·`B/L` 무역 경비 정산서 및 더존·QuickBooks·CargoWise ERP 전표([`receipt/erp.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/receipt/erp.rs)), 4개 아코디언 도움말, 기술·보안 위키 구축 |
+| [**`v1.7`**](https://github.com/dinggi5/budu/commits/main)<br><sub>12.08&nbsp;·&nbsp;main</sub> | `budu-port` Cloud Run 상시 HTTPS 대응 · 공공 원본 3종(`/wave`·`/tide`·`/congestion`) 무료 분리 및 가공 입항·체선 리스크 브리핑(`/busan-arrival-brief`), GitHub Pages 체험 웹 자동 배포, `Antigravity` 우선 노출 및 메인넷/데브넷 UI 강화 |
 
 ---
 

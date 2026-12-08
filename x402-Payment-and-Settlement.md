@@ -54,7 +54,7 @@ RPC 노드마다 `jsonParsed` 출력이 달라지거나 위조될 가능성을 �
 
 ### 보안 설계 포인트
 - **9.5초 마감 시간 가드**: Solana 블록해시 만료 전에 안전하게 정산되도록 업스트림 대기 상한을 9.5초(`ROUTE_DEADLINE_MS`)로 제한하고, 초과 시 즉시 `AbortController`로 소켓을 정리해 미정산 `504`를 반환합니다.
-- **무료 우회 차단**: 단순 본문 문자열 `"error"` 포함 여부로 실패를 판정하지 않습니다(정상 해운 데이터에 `"error"` 문구가 들어가도 무료 우회 불가). 오직 HTTP 상태, JSON 객체 구조, 최상위 명시적 에러 필드(`error`, `ok: false`, `success: false`, `status: "error"|"failed"|"fail"`, `code: UPSTREAM_*|ERR_*|TIMEOUT...`), 그리고 엔드포인트별 필수 스키마(`/wave` 측정값 · `/tide` 유효 날짜 및 `HH:MM` 조석 이벤트 · `/congestion` 터미널/정박지 구조 · `/busan-arrival-brief` 3종 전체)로만 판정합니다.
+- **무료 우회 차단**: 단순 본문 문자열 `"error"` 포함 여부로 실패를 판정하지 않습니다(정상 해운 데이터에 `"error"` 문구가 들어가도 무료 우회 불가). 오직 HTTP 상태, JSON 객체 구조, 최상위 명시적 에러 필드(`error`, `ok: false`, `success: false`, `status: "error"|"failed"|"fail"`, `code: UPSTREAM_*|ERR_*|TIMEOUT...`), 그리고 엔드포인트별 필수 스키마(유료 가공 브리핑 `/busan-arrival-brief` 3종 전체 및 각 원천 구조)로만 판정합니다. 참고로 공공 원본 3종(`/wave` · `/tide` · `/congestion`)은 무료(`0 USDC`)로 분리 제공하며 가공 브리핑(`/busan-arrival-brief`, `0.06 USDC`)에 x402 성공 후 정산이 적용됩니다.
 - **적용 범위 명시**: Pay-on-Success 보장은 `budu-port` 및 부두 x402 게이트웨이 응답 헤더(`X-Budu-Pay-On-Success: budu-gateway-pay-on-success-v1`)가 적용된 서버에서 보장됩니다.
 
 ---

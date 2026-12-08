@@ -6,7 +6,7 @@
 
 ## 1. 에이전트 키 · AI 예산(위임장) · 조달 영수증
 
-AI를 연결할 때(`Claude Code` · `Codex` · `Antigravity`)마다 독립된 **에이전트 Ed25519 키**를 발급합니다. 개인키는 `~/.budu/agents/<이름>.key`(`0600`)에, 공개키는 설정 보호(`seal.json`) 대상인 `agents.json`에 저장하며, MCP 등록에 `BUDU_AGENT=<이름>`을 싣습니다. 이 키는 자금을 옮길 수 없으며 결제 트랜잭션 서명은 언제나 `Budu.app`의 지갑 키만 수행합니다.
+AI를 연결할 때(`Antigravity` · `Claude Code` · `Codex`)마다 독립된 **에이전트 Ed25519 키**를 발급합니다. 개인키는 `~/.budu/agents/<이름>.key`(`0600`)에, 공개키는 설정 보호(`seal.json`) 대상인 `agents.json`에 저장하며, MCP 등록에 `BUDU_AGENT=<이름>`을 싣습니다. 이 키는 자금을 옮길 수 없으며 결제 트랜잭션 서명은 언제나 `Budu.app`의 지갑 키만 수행합니다.
 
 | 서명 문서 | 서명 주체 | 내용 및 역할 |
 | :--- | :--- | :--- |

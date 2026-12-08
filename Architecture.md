@@ -1,6 +1,6 @@
 # 시스템 아키텍처 & 신뢰 경계
 
-부두는 <strong>판매자·네트워크와 맞닿는 프로세스(<code>budu-mcp</code>)</strong>와 <strong>개인키를 보관하고 서명하는 프로세스(<code>Budu.app</code>)</strong>를 운영체제 수준에서 분리합니다. AI 에이전트(Claude Code, Codex, Antigravity 등)는 `budu-mcp`를 통해서만 유료 API를 호출하며, 개인키나 지갑 비밀번호는 `Budu.app` 밖으로 절대 나가지 않습니다.
+부두는 <strong>판매자·네트워크와 맞닿는 프로세스(<code>budu-mcp</code>)</strong>와 <strong>개인키를 보관하고 서명하는 프로세스(<code>Budu.app</code>)</strong>를 운영체제 수준에서 분리합니다. AI 에이전트(Antigravity, Claude Code, Codex 등)는 `budu-mcp`를 통해서만 유료 API를 호출하며, 개인키나 지갑 비밀번호는 `Budu.app` 밖으로 절대 나가지 않습니다.
 
 ---
 
@@ -18,11 +18,11 @@
 | :--- | :--- | :--- | :--- |
 | **GUI 지갑 (`Budu.app`)** | [`src-tauri/`](https://github.com/dinggi5/budu/tree/main/src-tauri) + [`src/`](https://github.com/dinggi5/budu/tree/main/src) | 키 파생·암호화 저장, 설정 보호(`seal`), 한도·위임장 판정, 서명 전 시뮬레이션, v0 트랜잭션 조립·자체 검증·서명, 승인 창, 내역·정산 확정, Squads v4 금고 관리 | x402 판매자에게 직접 HTTP 요청을 보내지 않습니다 |
 | **MCP 사이드카 (`budu-mcp`)** | [`packages/budu-mcp/`](https://github.com/dinggi5/budu/tree/main/packages/budu-mcp) | AI와 stdio MCP 통신, 판매자 HTTPS 요청, 402 조건 닫힌 선택, 응답 캐시, 리다이렉트 가드, 외부 응답 출처 추적(`taint`), 조달 영수증 서명 | 지갑 개인키·비밀번호를 본 적이 없으며, 한도·잠금을 우회할 수 없습니다 |
-| **데이터 게이트웨이 (`budu-port`)** | [`packages/budu-port/`](https://github.com/dinggi5/budu/tree/main/packages/budu-port) | 부산항 실데이터(기상청 파고 · 국립해양조사원 조석 · 해양수산부 혼잡 · 입항 묶음)를 x402 건당 판매, 성공 후 정산(Pay-on-Success), 메타 영수증 발급 | 사용자 지갑·로컬 파일에 접근하지 않습니다 |
+| **데이터 게이트웨이 (`budu-port`)** | [`packages/budu-port/`](https://github.com/dinggi5/budu/tree/main/packages/budu-port) | Cloud Run 상시 HTTPS 운영 · 공공 원본 3종(기상청 파고 · 국립해양조사원 조석 · 해양수산부 혼잡) 무료 제공, 가공 입항·체선 브리핑(`0.06 USDC`) x402 판매, Pay-on-Success, 메타 영수증·수수료 원장 | 사용자 지갑·로컬 파일에 접근하지 않습니다 |
 
 두 Rust 프로세스(`src-tauri`, `budu-mcp`)는 공유 크레이트 [`packages/budu-shared/`](https://github.com/dinggi5/budu/tree/main/packages/budu-shared)를 path 의존성으로 함께 사용합니다. `~/.budu` 파일 규격(`policy`), 에이전트 키·위임장·원천 증빙 형식(`agent_shared`), 기밀 메모 암호화(`biz_memo`), 솔라나 주소·RPC·시뮬레이션(`solana`), OS별 원자적 저장 규칙(`platform`)을 단일 정본으로 유지해 두 프로세스가 체인·계정·형식을 다르게 해석하는 사고를 차단합니다.
 
-### 왜 소켓 대신 파일 기반 IPC(`~/.budu/`)인가
+### 파일 기반 IPC(`~/.budu/`) 선택 이유
 - GUI 앱과 MCP 사이드카가 서로 다른 시점에 재시작·종료되더라도 요청·결제 시도 상태가 유실되지 않습니다.
 - 경합과 타임아웃은 **순서 불변식**으로 닫습니다: 결제 시도 기록(`approvals/<id>.json`)에 대해 **GUI는 기록을 먼저 쓴 뒤 요청 파일을 확인**하고, **MCP는 시간 초과 시 요청 파일을 먼저 지운 뒤 시도 기록을 읽습니다**.
 - 요청 파일(`payment_request.json`)은 **누구나 변조할 수 있다고 가정**하므로, GUI가 체인·계정·금액·수취 주소·에이전트 Ed25519 서명·위임장·한도·상시 위험 장치를 처음부터 전부 재대조합니다.
@@ -119,7 +119,7 @@ budu/
 
 ---
 
-## 4. 직접 구현한 것과 라이브러리에 기댄 것
+## 4. 직접 구현과 라이브러리 역할 분담
 
 | 구분 | 구성 요소 | 선택 이유 |
 | :--- | :--- | :--- |
