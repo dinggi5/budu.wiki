@@ -112,30 +112,7 @@
 
 ---
 
-## 4. 품질을 지킨 개발 규율과 검증 성장 추이
-
-24회 릴리스를 이어가는 동안 결제 코어와 보안 경계를 안정적으로 유지하기 위해 아래 세 가지 기준을 지켰습니다.
-
-1. **기능 단위 PR · `main` 보호 · Rebase 머지**: `main` 직접 푸시를 막고 기능 하나당 독립 PR(총 97건 머지)로 분리했습니다. 모든 PR은 7종 표준 라벨(`Feature · Bug · Security · Design · Refactor · Docs · Maintenance`)과 비개발자도 읽을 수 있는 변경 설명, 독립적인 코드·보안 리뷰, 그리고 CI 통과를 거친 뒤 머지했습니다.
-2. **매 커밋 8단계 크로스플랫폼 CI (`npm run check`)**: 디자인 규칙 → `tsc` → 3개 Rust 크레이트(`budu-shared` · `budu-mcp` · `src-tauri`) `clippy -D warnings` 및 단위 테스트 → `budu-port` 파서·정산·원장 테스트 → `Budu Verify` Rust↔JS 교차 테스트를 macOS · Windows 러너에서 매 커밋 검증합니다.
-3. **정직한 한계 공개**: 현재 구현의 범위와 OS 경계 밖 한계는 과장하지 않고 [**보안 모델 · 남아 있는 한계**](Security-Model#4-남아-있는-한계)에 8가지 항목으로 투명하게 기록했습니다.
-
-### 마일스톤별 자동화 테스트 성장 추이
-
-| 버전 | 테스트 | 주요 추가 검증 범위 |
-| :--- | :---: | :--- |
-| **`v1.0.0`**<br><sub>11.27</sub> | **340건** | v0 4명령 손 직렬화·골든 벡터 일치, 프로젝트 예산, 온체인 정산 확정·환불, 직접 송금 |
-| **`v1.1.0`**<br><sub>11.30</sub> | **375건** | 에이전트 Ed25519 키 서명, Offchain Message v0 위임장 사슬, 조달 영수증 |
-| **`v1.4.0`**<br><sub>12.07</sub> | **436건** | `budu-shared` 중복 제거 후 `Budu Verify` 21건 + `seal.rs` + Squads v4 PDA·Borsh 역파서 |
-| **`v1.4.2`**<br><sub>12.08</sub> | **497건** | 연타 차단 · 판매자 주소 고정 · 유사 주소(`similar.rs`) · 외부 출처 추적(`taint.rs`) |
-| **`v1.5.0`**<br><sub>12.08</sub> | **515건** | Windows 코어·트레이·Win32 Job Object · **macOS + Windows CI 매트릭스 가동** |
-| **`v1.5.2`**<br><sub>12.08</sub> | **532건** | 서명 전 동일 슬롯 `simulateTransaction` · `Pay-on-Success` · 원천 메타 영수증 |
-| **`v1.5.3`**<br><sub>12.08</sub> | **551건** | `X25519` · 솔트 `SHA-256` 기밀 첨부(Rust↔WebCrypto 교차 벡터) · Windows NTFS ACL |
-| **`v1.6.0`**<br><sub>12.08</sub> | **562건** | `budu-port` 수수료 10% 원장·2단계 정산 · 데이터 디렉터리 SSRF 차단 · 정수 환율 ERP 전표 |
-
----
-
-## 5. 버전별 주요 릴리스 이력 (`v1.0.0` → `v1.6.0`)
+## 4. 버전별 주요 릴리스 이력 (`v1.0.0` → `v1.6.0`)
 
 전체 24개 정식 태그 릴리스의 흐름을 마일스톤 단위로 정리했습니다. 각 버전 링크에서 당시 릴리스 노트와 배포 산출물을 확인할 수 있습니다.
 
@@ -154,7 +131,7 @@
 
 ---
 
-## 6. 이어서 보기
+## 5. 이어서 보기
 
 - **설계와 보안 상세**: [**시스템 아키텍처 & 신뢰 경계**](Architecture) · [**보안 모델 · 다층 방어 · 한계**](Security-Model) · [**공격 시나리오 테스트 (B01–B19)**](Security-Test-Matrix)
 - **직접 검증해 보기**: [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs) · [**부두 웹 검증기 (`Budu Verify`)**](https://dinggi5.github.io/budu/) · [**웹에서 앱 체험하기**](https://dinggi5.github.io/budu/demo/)
