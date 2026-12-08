@@ -42,7 +42,7 @@
 
 | 항목 | 현황 |
 | :--- | :--- |
-| **지원&nbsp;플랫폼** | macOS (Apple Silicon · Developer ID 서명 및 Apple 공증 완료) · Windows (x64 · NSIS 설치본, SignPath 코드 서명 심사 대기 중) |
+| **지원&nbsp;플랫폼** | macOS (Apple Silicon · Developer ID 서명 및 Apple 공증 완료) · Windows (x64 · NSIS 설치본 · SHA-256 체크섬 제공, 공식 코드 서명 Phase 2 예정) |
 | **결제&nbsp;표준** | `x402` V2 · Solana `exact` · USDC (SPL Token) · SOL/SPL/Token-2022 직접 송금 |
 | **부산항&nbsp;게이트웨이** | Cloud Run 상시 HTTPS 운영 · 공공 원본 3종 무료(`0 USDC`) · 가공 데이터 상품별 건당 차등 과금(현재 기본 입항·체선 브리핑 `0.06 USDC`) · 민간 API 수수료(10%) 원장 및 정산 |
 | **무역&nbsp;·&nbsp;기업&nbsp;기능** | 항만·공급사 데이터 디렉터리 · 선박/항차/B/L 기반 ERP 전표(더존·QuickBooks·CargoWise) 및 인쇄용 정산서 |

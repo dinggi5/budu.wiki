@@ -74,7 +74,7 @@ Windows 설치본(`Budu-<버전>-x64-setup.exe`)과 체크섬(`.sha256`)은 [`.g
   npm run check
   npx tauri build --bundles nsis
   ```
-- **코드 서명 정책**: Windows 공식 릴리스 코드 서명은 [코드 서명 정책 (`docs/CODE-SIGNING-POLICY.md`)](https://github.com/dinggi5/budu/blob/main/docs/CODE-SIGNING-POLICY.md)에 따라 SignPath Foundation 무료 오픈소스 코드 서명 심사를 진행 중입니다. 현재 미서명 빌드는 설치 전 PowerShell에서 `Get-FileHash .\Budu-<버전>-x64-setup.exe -Algorithm SHA256`으로 릴리스의 `.sha256` 파일과 대조할 수 있습니다.
+- **무결성 검증 및 코드 서명 정책**: 현재 Windows 공식 릴리스는 GitHub Actions `release` 환경 수동 승인을 거쳐 `.sha256` 체크섬과 앱 내 업데이터용 Ed25519 서명(`.sig`)을 함께 배포합니다. 설치 전 PowerShell에서 `Get-FileHash .\Budu-<버전>-x64-setup.exe -Algorithm SHA256`으로 릴리스의 `.sha256` 파일과 대조할 수 있으며, 공식 Windows Authenticode 코드 서명(Azure Artifact Signing 등)은 Phase 2에서 도입할 예정입니다([코드 서명 정책](https://github.com/dinggi5/budu/blob/main/docs/CODE-SIGNING-POLICY.md)).
 
 ---
 

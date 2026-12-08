@@ -52,7 +52,7 @@
 - **MCP 네이티브 x402 호환**: HTTP REST 브리지(`x402_fetch`)를 넘어 유료 MCP 서버가 MCP 프로토콜 자체로 결제를 요구할 때도 동일한 한도·시뮬레이션·위임장 통제 적용
 - **규제형·원화 스테이블코인 (`Token-2022`) 및 법인 온램프**: x402 AI 자동 결제 자산을 규제형·원화 스테이블코인으로 넓히고, 법정화폐 → 스테이블코인 → Squads v4 회사 금고 충전 경로 연동
 - **크로스체인 무역 에스크로 · 유휴 금고 국채 RWA**: 외환 제도 정비에 맞춘 무역 대금 에스크로 및 유휴 금고 자금 운용 검토
-- **Windows 공식 코드 서명**: 1단계 **SignPath Foundation** 무료 오픈소스 코드 서명 연동(심사 진행 중) → 2단계 **Azure Artifact Signing** 자체 퍼블리셔 전환
+- **Windows 공식 코드 서명**: **Azure Artifact Signing** 자체 퍼블리셔 기반 Windows Authenticode 코드 서명 도입
 
 ---
 
