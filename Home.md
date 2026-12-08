@@ -40,12 +40,13 @@ AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, 
 
 ---
 
-## 핵심 지표 (v1.5.3 기준)
+## 핵심 지표 (v1.6.0 기준)
 
 | 항목 | 현황 |
 | :--- | :--- |
 | **지원 플랫폼** | macOS (Apple Silicon · Developer ID 서명 및 Apple 공증 완료) · Windows (x64 · NSIS 설치본, SignPath 코드 서명 심사 대기 중) |
 | **결제 표준** | `x402` V2 · Solana `exact` · USDC (SPL Token) · SOL/SPL/Token-2022 직접 송금 |
-| **자동화 검사** | 오프라인 CI 자동 테스트 **551건 통과** (macOS · Windows 러너 매 커밋 검증) |
+| **자동화 검사** | 오프라인 CI 자동 테스트 **562건 통과** (macOS · Windows 러너 매 커밋 검증) |
+| **무역 · 기업 기능** | 무역·항만 데이터 디렉터리 · x402 수수료(10%) 원장 및 공급사 정산 · 선박/항차/B/L 기반 ERP 전표(더존·QuickBooks·CargoWise) 및 인쇄용 HTML 정산서 |
 | **웹 검증기** | 무서버 정적 페이지 ([`dinggi5.github.io/budu`](https://dinggi5.github.io/budu/)) · 9항목 판정 · Rust 정답 벡터 교차 테스트 23건 통과 |
 | **라이선스** | [MIT License](https://github.com/dinggi5/budu/blob/main/LICENSE) |

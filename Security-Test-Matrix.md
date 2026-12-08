@@ -43,7 +43,7 @@
 
 ## 3. 로컬에서 직접 재현하기
 
-저장소 루트에서 아래 명령 한 줄로 디자인 규칙, TypeScript 타입 검사, Rust `clippy -D warnings`, 전체 자동 테스트 **551건**을 모두 실행할 수 있습니다.
+저장소 루트에서 아래 명령 한 줄로 디자인 규칙, TypeScript 타입 검사, Rust `clippy -D warnings`, 전체 자동 테스트 **562건**과 `budu-port` 파서·수수료 원장 테스트를 모두 실행할 수 있습니다.
 
 ```bash
 npm run check
@@ -53,6 +53,6 @@ npm run check
 | :--- | ---: | :--- |
 | `packages/budu-shared` | 57 | + 1 `#[ignore]` (`write_web_vector` 정답 생성기) |
 | `packages/budu-mcp` | 120 | lib 111 + bin 3 + 통합 6 (+ 1 `#[ignore]` 실 네트워크) |
-| `src-tauri` | 351 | + 13 `#[ignore]` (실 devnet/RPC 통합 테스트) |
+| `src-tauri` | 362 | + 13 `#[ignore]` (실 devnet/RPC 통합 테스트) |
 | `docs/test/verify.test.mjs` | 23 | Rust `vector.json` 및 X25519 교차 검증 포함 |
-| **합계 (오프라인 CI)** | **551** | **0 failed** (GitHub Actions macOS · Windows 상시 통과) |
+| **합계 (오프라인 CI)** | **562** | **0 failed** (GitHub Actions macOS · Windows 상시 통과) |

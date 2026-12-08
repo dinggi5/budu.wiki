@@ -146,6 +146,8 @@ budu/
 | `x402_settlements[-<체인>].json` | MCP → GUI | 판매자 정산 TX, 본문 전달 여부(`delivered`), 조달 영수증, 원천 API 증빙 |
 | `spend` · `trusted` · `job_names` `[-<체인>].json` | GUI | 당일 사용액 장부 · 자동 승인 화이트리스트(`seal` 대상) · 프로젝트 별명 |
 | `contacts[-<체인>].json` | GUI | 거래처 주소록(별칭·회사 이름표만 보관 — 자동 승인 권한은 `trusted`에만 존재) |
+| `directory_partners.json` | GUI | 사용자가 가져온 외부 무역·항만 파트너 디렉터리(JSON v1 · 최대 100곳 · 1 MiB) |
+| `job_meta[-<체인>].json` | GUI | 프로젝트별 무역 참조 정보(선박·항차·B/L 번호·프로젝트 코드) — 정산서·ERP 전표 결합 |
 | `tokens[-<체인>].json` | GUI | 사용자 지정 SPL / Token-2022 토큰 목록 |
 | `vault[-<체인>].json` · `vault_topups` | GUI | 연결된 Squads v4 금고 정보 및 충전 이력 |
 | `lock.json` | GUI | 긴급 잠금 상태 및 잠금 세대 |
