@@ -14,7 +14,7 @@ AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, 
 
 | 누구인가요? | 추천 순서 |
 | :--- | :--- |
-| **처음 보는 분 · 심사위원** | [개발 여정: 구상부터 실현까지](Development-Journey) → [보안 모델 · 다층 방어 · 한계](Security-Model) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) |
+| **처음 보는 분 · 심사위원** | [개발 과정 (구상 → 실현)](Development-Journey) → [보안 모델 · 다층 방어 · 한계](Security-Model) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) |
 | **보안 검토자 · 감사 담당자** | [보안 모델 · 다층 방어 · 한계](Security-Model) → [공격 시나리오 테스트 (B01–B19)](Security-Test-Matrix) → [위임장 · 원천 증빙 · X25519 · 웹 검증기](Identity-Verification-and-Privacy) |
 | **기업 도입 담당자** | [Squads v4 온체인 금고](Squads-v4-Vault) → [로드맵 및 확장 전략](Roadmap) → [부두 웹 검증기 직접 열기](https://dinggi5.github.io/budu/) |
 | **개발자 · 기여자** | [시스템 아키텍처 & 신뢰 경계](Architecture) → [x402 결제 · 시뮬레이션 · 정산](x402-Payment-and-Settlement) → [개발 · CI 검증 · 배포 및 서명](Build-and-Release) |
@@ -23,8 +23,8 @@ AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, 
 
 ## 문서 목차
 
-### 프로젝트 스토리
-- [**개발 여정: 구상부터 실현까지**](Development-Journey) — 2026년 5월 `x402` 로컬 지갑(`Kura`)에서 출발해 부산항 무역 특화 솔라나 인프라(`Budu v1.6.0`)로 도약한 과정, 7가지 엔지니어링 결정 및 24회 릴리스 이력
+### 개발 과정
+- [**개발 과정 (구상 → 실현)**](Development-Journey) — 2026년 5월 `x402` 로컬 지갑(`Kura`)에서 부산항 무역 특화 솔라나 인프라(`Budu v1.6.0`)까지의 흐름, 주요 설계 결정 및 24회 릴리스 이력
 
 ### 아키텍처 & 프로토콜
 - [**시스템 아키텍처 & 신뢰 경계**](Architecture) — 3개 프로세스 분리(`Budu.app` · `budu-mcp` · `budu-port`), 결제 수명주기 시퀀스, 코드베이스 모듈 지도, `~/.budu/` 파일 명세
