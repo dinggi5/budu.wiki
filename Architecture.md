@@ -2,6 +2,10 @@
 
 부두는 <strong>판매자·네트워크와 맞닿는 프로세스(<code>budu-mcp</code>)</strong>와 <strong>개인키를 보관하고 서명하는 프로세스(<code>Budu.app</code>)</strong>를 운영체제 수준에서 분리합니다. AI 에이전트(Antigravity, Claude Code, Codex 등)는 `budu-mcp`를 통해서만 유료 API를 호출하며, 개인키나 지갑 비밀번호는 `Budu.app` 밖으로 절대 나가지 않습니다.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dinggi5/budu/main/.github/readme/architecture.svg" width="100%" alt="부두 시스템 아키텍처" />
+</p>
+
 ---
 
 ## 1. 세 프로세스와 신뢰 경계
