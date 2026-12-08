@@ -18,7 +18,7 @@ AI 에이전트 ──stdio MCP──▶ budu-mcp (키 없음) ──~/.budu 파
 | 경계 | 핵심 원칙 |
 | :--- | :--- |
 | **`budu-mcp` → `Budu.app`** | 요청 파일(`payment_request.json`)은 **아무나 고칠 수 있다고 가정**합니다. GUI가 체인·계정·금액·수취 주소·에이전트 Ed25519 서명·위임장·한도·오염 여부를 전부 다시 대조합니다. |
-| **`Budu.app` → 트랜잭션 서명** | 외부 바이트에 블라인드 서명하지 않습니다. `svm_x402.rs`가 닫힌 4명령 v0 메시지를 직접 조립하고 **독립 역파서 검증 + `simulateTransaction` 잔액 변화 대조**를 통과할 때만 서명합니다. |
+| **`Budu.app` → 트랜잭션 서명** | 외부 바이트에 블라인드 서명하지 않습니다. `svm_x402/mod.rs`가 닫힌 4명령 v0 메시지를 직접 조립하고 **독립 역파서 검증 + `simulateTransaction` 잔액 변화 대조**를 통과할 때만 서명합니다. |
 | **Squads v4 금고 → 부두 지갑** | 회사 본체 자금은 **Squads v4 온체인 Vault PDA**에 두고, 부두 지갑은 온체인 `SpendingLimit` 주기 상한 안에서만 충전합니다. |
 
 ---
@@ -32,7 +32,7 @@ AI 에이전트 ──stdio MCP──▶ budu-mcp (키 없음) ──~/.budu 파
 | **로컬 파일 변조 (동일 PC 외부 프로세스)** | `settings.json`·`trusted.json`·`agents.json` 평문 수정, 주소록 이름표(`contacts.json`) 별칭 수정 | 서명(`seal.json`) 없이 자율 결제 한도·화이트리스트·에이전트 등록부 완화, 주소록 파일만 고쳐 자동 승인 주소 추가 | 계정 0 서명 `seal.json` + `wallet.enc` v4 AES-GCM AAD 바인딩. 자동 승인은 `trusted`만 참조하며 활성화 시 주소 전체 재확인 | B02, B06, B09 |
 | **악성 x402 판매자 / 네트워크 MITM** | 거짓 402 조건, 302 리다이렉트, 가짜 정산 TX, 악성 메모·유사 주소·간접 인젝션 연쇄 유도 | 임의 명령 서명 유도, 리다이렉트로 `PAYMENT-SIGNATURE` 탈취, 평문 HTTP 전송, `budu:` 메모 사칭, 유사 주소·타 출처 연쇄 자율 결제 | 닫힌 TX 조립, 재요청 리다이렉트 금지, HTTPS 강제, BiDi/제어문자 제거, `signatures[1]` 대조, 연타 차단, 주소 고정, 유사 주소 경고, 출처 추적 | B01, B10–B13, B15–B18 |
 | **부두 지갑(Hot Wallet) 단독 탈취** | 부두 지갑 운영 잔액 + Squads `SpendingLimit` 남은 주기 한도 | **Squads v4 회사 금고(Vault PDA) 본체 자금 인출**, 임의 Squads 명령 실행 | 온체인 Squads v4 멀티시그 + `SpendingLimit` 주기 상한, 독립 역파서·시뮬레이션 검증 | B04 |
-| **위조 영수증·링크 제출자 (감사 단계)** | 변조된 `#` 검증 링크 제출 | 체인에 없는 결제, 타 지갑 위임장, 위조 응답 해시·원천 증빙, 타사 도메인, 위조 기밀 번들 통과 | 무서버 웹 검증기(`docs/verify.js` · `biz.js`) + Rust 정답 벡터 교차 검증 | B14, B19 |
+| **위조 영수증·링크 제출자 (감사 단계)** | 변조된 `#` 검증 링크 제출 | 체인에 없는 결제, 타 지갑 위임장, 위조 응답 해시·원천 증빙, 타사 도메인, 위조 기밀 번들 통과 | 무서버 웹 검증기(`docs/verifier/verify.js` · `biz.js`) + Rust 정답 벡터 교차 검증 | B14, B19 |
 
 ---
 
@@ -50,7 +50,7 @@ AI 에이전트 ──stdio MCP──▶ budu-mcp (키 없음) ──~/.budu 파
 | :--- | :--- | :--- |
 | **연타 · 금액 변조 차단** | `history/guard.rs` · `ipc/risk.rs` | 같은 결제 대상(`origin + path`, 쿼리 제외)에 10분 내 금액만 바뀐 결제가 있으면 자율 결제·프로젝트 예산 모두 중단. 같은 판매자에게 10분 내 4회 초과 연속 결제 시 자율 결제 중단. 경로가 다른 정상 멀티콜(`/wave`·`/tide`·`/congestion`)은 허용. |
 | **판매자 주소 고정 (Pay-to Pinning)** | `history/guard.rs` · `ipc/risk.rs` | 정규화된 판매자 출처(`scheme://host[:port]`, 대소문자·기본 포트·끝점 정규화)가 이전에 결제했던 수취 주소와 다른 주소를 요구하면 자율 결제·프로젝트 예산을 중단하고 승인 창에 이전 주소와 변경 경고를 표시. |
-| **유사 주소 경고 (Address Poisoning)** | `similar.rs` · `SimilarAddressAlert.tsx` | 로컬 코퍼스(내 계정 · 화이트리스트 및 서명 원본 `sealed.trusted` · 결제 내역/아카이브 · 직접 송금 기록)와 대조해 <strong>앞 3자·뒤 3자 이상 일치(대소문자 무시)</strong>하거나 **같은 길이에서 1~2글자만 다른** 주소를 탐지. 자율·예산 차단(코퍼스 손상 시 fail-closed) + 주소록·송금·결제 승인 3곳에서 다른 글자를 빨간색 강조 및 확인 체크 전 버튼 잠금. |
+| **유사 주소 경고 (Address Poisoning)** | `similar/mod.rs` · `SimilarAddressAlert.tsx` | 로컬 코퍼스(내 계정 · 화이트리스트 및 서명 원본 `sealed.trusted` · 결제 내역/아카이브 · 직접 송금 기록)와 대조해 <strong>앞 3자·뒤 3자 이상 일치(대소문자 무시)</strong>하거나 **같은 길이에서 1~2글자만 다른** 주소를 탐지. 자율·예산 차단(코퍼스 손상 시 fail-closed) + 주소록·송금·결제 승인 3곳에서 다른 글자를 빨간색 강조 및 확인 체크 전 버튼 잠금. |
 | **외부 응답 출처 추적 (Taint Tracking)** | `budu-mcp/src/taint.rs` · `session/autopay.rs` | `x402_fetch`가 수신한 외부 응답(무료·유료·캐시·402)과 리다이렉트 홉의 교차 출처 URL·솔라나 주소를 최근 16건·15분간 파일 잠금 저장소(`~/.budu/taint/`)에 추적. 결제 대상이 다른 출처에서 유래했거나 스캔 상한(512 KiB / 64건)·저장소 손상(`partial`) 시 `taint_checked`·`tainted_from`을 에이전트 Ed25519 서명에 실어 전송 → GUI가 자율 한도·프로젝트 예산 자동 승인·예산 열기/확대·화이트리스트 자동 학습을 전면 차단하고 원인별 경고 표시. |
 
 ### ③ 안전한 앱 내 자동 업데이트 (`updater.rs`)

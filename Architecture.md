@@ -55,12 +55,12 @@ sequenceDiagram
     G->>F: 감시 스레드 / 폴링 (ipc/watchdog.rs)
     G->>G: 창 전 사전 검사 — 한도·위임장 밖이면 창 없이 거절
     alt 자율 한도 또는 프로젝트 예산 안 (위험 감지 없음 · 설정 무결)
-        G->>G: 메모리 키로 자동 승인 (session.rs / job.rs)
+        G->>G: 메모리 키로 자동 승인 (session/mod.rs / job/mod.rs)
     else 사람 승인 필요
         G->>C: 승인 창용 사전 simulateTransaction 미리보기
         G->>G: 승인 시트 표시 — 잔액 변화·위험 경고 확인 후 비밀번호 승인
     end
-    G->>G: TOCTOU 재대조 → 잠금 확인 → 한도 선예약 (x402.rs)
+    G->>G: TOCTOU 재대조 → 잠금 확인 → 한도 선예약 (x402/mod.rs)
     G->>C: getLatestBlockhash
     G->>G: v0 4명령 조립 → 독립 역파서 자체 검증 → simulateTransaction 잔액 검증
     G->>G: 부분 서명(signatures[1]) 생성
@@ -71,7 +71,7 @@ sequenceDiagram
     S-->>M: 200 OK + PAYMENT-RESPONSE + meta_receipt + 본문
     M->>F: x402_settlements (delivered · source_evidence · 에이전트 영수증)
     M-->>A: 본문 + verify_url (또는 «돈이 나갔을 수 있음» 경고)
-    G->>C: signatures[1] 기준 온체인 확정 확인 (confirm.rs)
+    G->>C: signatures[1] 기준 온체인 확정 확인 (confirm/mod.rs)
     G->>G: settled / reverted / expired 판정 — 미정산 확정 시 1회 환불
 ```
 
@@ -99,13 +99,13 @@ budu/
 │   ├── components/             PaymentApprovalModal, SimilarAddressAlert 등
 │   └── lib/ledger.ts           금액·상태 판정 단일화
 ├── src-tauri/src/              Tauri Rust 코어 (macOS · Windows)
-│   ├── svm_x402.rs             솔라나 v0 4명령 손 직렬화 · 독립 역파서 · 골든 벡터 검증
-│   ├── x402.rs, x402/          결제 정책 오케스트레이션(재대조→한도 선예약→시뮬레이션→서명)
-│   ├── simulate.rs, simulate/  서명 전 simulateTransaction 잔액 변화 판정(fail-closed)
+│   ├── svm_x402/               솔라나 v0 4명령 손 직렬화 · 독립 역파서 · 골든 벡터 검증
+│   ├── x402/                   결제 정책 오케스트레이션(재대조→한도 선예약→시뮬레이션→서명)
+│   ├── simulate/               서명 전 simulateTransaction 잔액 변화 판정(fail-closed)
 │   ├── seal.rs, seal_store/    계정 0 서명 설정 보호(seal.json) · 변조 감지 팝업
 │   ├── limits/, job/, session/ 건당·일일 한도, 프로젝트 예산, 자율 결제 세션(zeroize)
 │   ├── history/, ipc/          감사 내역, 상시 가드(연타·주소 고정), 요청 중재·감시 스레드
-│   ├── similar.rs              유사 주소(Address Poisoning) 코퍼스 대조
+│   ├── similar/                유사 주소(Address Poisoning) 코퍼스 대조
 │   ├── agents/, identity.rs    에이전트 키 등록부, 위임장 서명·검증, did:web 회사 신원
 │   ├── biz_privacy.rs          기밀 첨부 모드(SHA-256 / X25519) 설정 관리
 │   ├── vault/                  Squads v4 PDA · Borsh 직렬화 · SpendingLimit 충전
@@ -113,12 +113,12 @@ budu/
 │   ├── keys.rs, wallet/        BIP-39 → SLIP-0010 Ed25519, Argon2id + AES-256-GCM (v4 AAD)
 │   ├── connect/                Antigravity · Claude Code · Codex 자동 연결 (macOS/Windows)
 │   ├── updater.rs              Ed25519 서명 검증 자동 업데이트 · FINANCE_GATE 상호 배제
-│   └── confirm.rs              온체인 정산 확정(finalized 기준) 및 미정산 환불
+│   └── confirm/                온체인 정산 확정(finalized 기준) 및 미정산 환불
 ├── packages/
 │   ├── budu-shared/src/        policy(파일 규격) · agent_shared(서명/원천증빙) · biz_memo(X25519) · solana(RPC/시뮬)
 │   ├── budu-mcp/src/           flow(402·리다이렉트) · payment(IPC) · saving(캐시) · taint(출처 추적) · server(MCP)
-│   └── budu-port/              부산항 x402 게이트웨이 · pay-on-success.mjs · meta-receipt.mjs · golden.mjs
-└── docs/                       웹 검증기(index.html · verify.js · biz.js · source.js) · 체험 데모 · 정책/증명 문서
+│   └── budu-port/              부산항 x402 게이트웨이 · lib/(pay-on-success · meta-receipt · ledger) · tests/ · golden.mjs
+└── docs/                       웹 검증기(index.html · verifier/) · 체험 데모 · 정책/증명 문서
 ```
 
 ---
@@ -167,6 +167,6 @@ budu/
 - **결제 규격**: `x402` V2 · Solana · USDC `exact` 단일 규격을 지원합니다(직접 송금은 SOL · SPL · Token-2022 토큰 지원).
 - **동시성**: 한 번에 결제 승인 한 건, 열린 프로젝트 예산 한 건으로 직렬화해 혼선과 TOCTOU를 줄입니다.
 - **운영체제**: macOS(Apple Silicon · Developer ID 서명·공증)와 Windows(x64 · NSIS 설치본, 코드 서명 심사 대기 중)를 지원합니다.
-- **정산 확인 범위**: `confirm.rs`는 현재 활성 체인의 본 파일과 최근 7일 이내 보관 파일 기록을 폴링합니다. 비활성 체인 기록은 해당 체인으로 전환할 때 확정 판정을 완료합니다(보수적 처리 — 미확정 거래를 실패·환불로 오판하지 않음).
+- **정산 확인 범위**: `confirm/mod.rs`는 현재 활성 체인의 본 파일과 최근 7일 이내 보관 파일 기록을 폴링합니다. 비활성 체인 기록은 해당 체인으로 전환할 때 확정 판정을 완료합니다(보수적 처리 — 미확정 거래를 실패·환불로 오판하지 않음).
 
 보안 위협 모델과 남아 있는 한계의 세부 사항은 [**보안 모델 · 다층 방어 · 한계**](Security-Model)를 참고하세요.

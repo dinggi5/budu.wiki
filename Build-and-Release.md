@@ -33,7 +33,7 @@ npm run check
 4. **`budu-mcp`**: `cargo clippy --all-targets -- -D warnings` · `cargo test`
 5. **사이드카 확인**: 호스트 타깃 `budu-mcp` 바이너리 미존재 시 자동 빌드
 6. **`src-tauri`**: `cargo clippy --all-targets -- -D warnings` · `cargo test`
-7. **`budu-port`**: `test-parse.mjs` (의존성 설치 시)
+7. **`budu-port`**: `tests/test-parse.mjs` · `tests/test-ledger.mjs` (의존성 설치 시)
 8. **웹 검증기**: `node docs/test/verify.test.mjs` (Rust 정답 벡터·X25519 교차 검증 23건)
 
 실제 네트워크·Devnet RPC가 필요한 통합 테스트는 `#[ignore]`로 분리되어 있으며 `cargo test -- --ignored`로 별도 실행합니다.

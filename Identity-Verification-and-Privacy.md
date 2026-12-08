@@ -68,7 +68,7 @@ AI를 연결할 때(`Antigravity` · `Claude Code` · `Codex`)마다 독립된 *
 
 ## 5. 무서버 웹 검증기 (`Budu Verify` · 9항목)
 
-[`docs/index.html`](https://github.com/dinggi5/budu/blob/main/docs/index.html) · [`docs/verify.js`](https://github.com/dinggi5/budu/blob/main/docs/verify.js) · [`docs/biz.js`](https://github.com/dinggi5/budu/blob/main/docs/biz.js) · [`docs/source.js`](https://github.com/dinggi5/budu/blob/main/docs/source.js)로 구성된 정적 웹 페이지([`https://dinggi5.github.io/budu/`](https://dinggi5.github.io/budu/))입니다.
+[`docs/index.html`](https://github.com/dinggi5/budu/blob/main/docs/index.html) · [`docs/verifier/verify.js`](https://github.com/dinggi5/budu/blob/main/docs/verifier/verify.js) · [`docs/verifier/codec.js`](https://github.com/dinggi5/budu/blob/main/docs/verifier/codec.js) · [`docs/verifier/biz.js`](https://github.com/dinggi5/budu/blob/main/docs/verifier/biz.js) · [`docs/verifier/source.js`](https://github.com/dinggi5/budu/blob/main/docs/verifier/source.js)로 구성된 정적 웹 페이지([`https://dinggi5.github.io/budu/`](https://dinggi5.github.io/budu/))입니다.
 
 - **Zero-Server · Zero-External-Script**: 별도 백엔드 없이 브라우저가 솔라나 RPC(`getGenesisHash`로 네트워크 먼저 확인, 메인넷 기본 PublicNode CORS 지원)와 회사 도메인을 직접 조회하며, CSP `script-src 'self'`로 외부 스크립트를 차단합니다.
 - **URL Fragment 전달**: 앱이 생성하는 검증 링크는 위임장·영수증·도메인·암호문 번들을 `#` 뒤 `base64url`로 담아 서버 로그로 전송되지 않습니다.
