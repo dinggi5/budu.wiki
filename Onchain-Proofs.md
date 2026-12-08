@@ -28,9 +28,32 @@ curl -s https://api.mainnet-beta.solana.com -X POST -H 'Content-Type: applicatio
 
 ---
 
-## 2. Devnet Squads v4 비즈니스 금고 및 온체인 SpendingLimit
+## 2. Solana Mainnet Squads v4 비즈니스 금고 및 온체인 SpendingLimit 실충전
 
-부두 v1.4+는 회사 본체 자금을 **Squads v4 온체인 Vault PDA**에 보관하고, 부두 지갑을 `SpendingLimit` 서명자로 등록해 정해진 주기·상한 안에서만 충전하는 구조를 채택했습니다(상세 설계는 [**Squads v4 온체인 금고**](Squads-v4-Vault)).
+회사 본체 자금을 외부 관리자 지갑(`9N2gLkr…YFt`, 1 of 1 멀티시그)이 통제하는 **Squads v4 온체인 Vault PDA**에 분리 보관하고, 부두 운영 지갑(`7cPEkoi…oP1`)에는 멀티시그 권한 없이 **`0.5 USDC / Day` 온체인 `SpendingLimit`만 부여**한 뒤, 부두 앱(Mainnet)에서 직접 서명·시뮬레이션·충전(`SpendingLimitUse`)을 완료한 실제 Solana Mainnet 기록입니다(상세 설계는 [**Squads v4 온체인 금고**](Squads-v4-Vault)).
+
+| 항목 | 값 |
+| :--- | :--- |
+| **부두 앱 실충전 TX (`SpendingLimitUse`)** | [`4gpUn2avAM2npiy4rNQRumuj45dnsY9DUdQjsTWdPjjEbMtcLHg7NU3XgaAie4SiqdffPE6xnH9XQAf2sh4ZdDbf`](https://explorer.solana.com/tx/4gpUn2avAM2npiy4rNQRumuj45dnsY9DUdQjsTWdPjjEbMtcLHg7NU3XgaAie4SiqdffPE6xnH9XQAf2sh4ZdDbf) (`0.1 USDC` 충전 · 금고 `0.5 → 0.4` · 부두 `1.94 → 2.04` · `69,175 CU` · `slot 479000239` · `finalized`) |
+| **금고 생성 TX (`MultisigCreateV2`)** | [`3BKVFeZ5mF6HNXEyKnPaozi64A9Ncsem4nVWgptDK3gDJDBx6o4gzdi1kim7LD1DZXJzcL7z4UyhSX6NPPtdyung`](https://explorer.solana.com/tx/3BKVFeZ5mF6HNXEyKnPaozi64A9Ncsem4nVWgptDK3gDJDBx6o4gzdi1kim7LD1DZXJzcL7z4UyhSX6NPPtdyung) (`slot 478995998` · `finalized`) |
+| **한도 등록 TX (`AddSpendingLimit`)** | [`LD2ztXAtFkz6LSQcfD12dgjdjVa4JQRgKPdeTSM43W4qFzuxbWPE7D4Qu4DfPfHEkA7XRoWAkAYcCYGuRUNSVEL`](https://explorer.solana.com/tx/LD2ztXAtFkz6LSQcfD12dgjdjVa4JQRgKPdeTSM43W4qFzuxbWPE7D4Qu4DfPfHEkA7XRoWAkAYcCYGuRUNSVEL) (`0.5 USDC / Day` · `finalized`) |
+| **Squads v4 프로그램** | `SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf` |
+| **Multisig PDA** | [`FpsmqbghEtSAy6dmm3XsWVgrBDgYGnXL7L6kQh9VaHTn`](https://explorer.solana.com/address/FpsmqbghEtSAy6dmm3XsWVgrBDgYGnXL7L6kQh9VaHTn) (외부 관리자: `9N2gLkr2U7QMh5NVgxkjkNeHUmNzu49Anvnx4FEtkYFt`) |
+| **Vault PDA (입금 주소)** | [`ABMXiL9YVVg6k9HN29Qdin9qba9YpTfU66zfExeuoqSB`](https://explorer.solana.com/address/ABMXiL9YVVg6k9HN29Qdin9qba9YpTfU66zfExeuoqSB) |
+| **SpendingLimit PDA** | [`APqu4VAUTSwc8osQieHJfT8K7A7ifaXWkvgSidkbTV3z`](https://explorer.solana.com/address/APqu4VAUTSwc8osQieHJfT8K7A7ifaXWkvgSidkbTV3z) (Member & Destination: `7cPEkoicB4Ads1PqZzJ9xUWnJZczUPC6JqNrsNcECoP1`) |
+
+### 터미널에서 직접 확인 (`curl`)
+
+```bash
+curl -s https://api.mainnet-beta.solana.com -X POST -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["4gpUn2avAM2npiy4rNQRumuj45dnsY9DUdQjsTWdPjjEbMtcLHg7NU3XgaAie4SiqdffPE6xnH9XQAf2sh4ZdDbf",{"encoding":"jsonParsed","maxSupportedTransactionVersion":0}]}'
+```
+
+---
+
+## 3. Devnet Squads v4 비즈니스 금고 및 온체인 SpendingLimit (테스트 기록)
+
+부두 앱의 1클릭 데브넷 테스트 금고 생성 기능으로 실행한 Devnet 기록입니다.
 
 | 항목 | 값 |
 | :--- | :--- |
@@ -41,16 +64,9 @@ curl -s https://api.mainnet-beta.solana.com -X POST -H 'Content-Type: applicatio
 | **Vault PDA (입금 주소)** | [`BYkkY28iBHgR1uPkEexWaytn9y8o2uq3CrW1ecz2gaN4`](https://explorer.solana.com/address/BYkkY28iBHgR1uPkEexWaytn9y8o2uq3CrW1ecz2gaN4?cluster=devnet) |
 | **온체인 실행 로그** | `MultisigCreateV2` → `MultisigAddSpendingLimit` → Vault USDC ATA `CreateIdempotent` (`err: null`, `finalized`) |
 
-### 터미널에서 직접 확인 (`curl`)
-
-```bash
-curl -s https://api.devnet.solana.com -X POST -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["2AeZpThyMu74ryLdB8c2ydEkbHyUvDSnKm1BSEw7gsw7FjqyVqN69CZa13a8SXg9uhta7xWC8nsbfcz3p57PRop",{"encoding":"jsonParsed","maxSupportedTransactionVersion":0}]}'
-```
-
 ---
 
-## 3. Devnet — x402 AI 에이전트 결제 기록
+## 4. Devnet — x402 AI 에이전트 결제 기록
 
 | 항목 | 값 |
 | :--- | :--- |

@@ -86,4 +86,4 @@ x402 판매자 (budu-port 및 모든 개방형 x402 데이터 서버)
 
 ## 5. 온체인 실증 기록
 
-Devnet에서 부두 앱으로 직접 생성한 Squads v4 멀티시그 금고, Vault PDA, `SpendingLimit` 등록 트랜잭션과 `curl` 검증 명령은 [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs#2-devnet-squads-v4-비즈니스-금고-및-온체인-spendinglimit)에서 확인할 수 있습니다.
+Solana Mainnet에서 외부 관리자 지갑으로 생성한 Squads v4 멀티시그 금고, 온체인 `SpendingLimit` 등록, 그리고 부두 앱에서 실행한 실제 `SpendingLimitUse` 충전 트랜잭션과 `curl` 검증 명령은 [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs#2-solana-mainnet-squads-v4-비즈니스-금고-및-온체인-spendinglimit-실충전)에서 확인할 수 있습니다.

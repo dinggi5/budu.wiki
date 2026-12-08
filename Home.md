@@ -35,7 +35,7 @@ AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, 
 - [**위임장 · 원천 증빙 · X25519 · 웹 검증기**](Identity-Verification-and-Privacy) — 에이전트 Ed25519 키, Solana Offchain Message v0 위임장·조달 영수증, 원천 API `source_hash`·`verify_url`, 기밀 데이터 솔트 SHA-256 / X25519 암호화 첨부, 무서버 웹 검증기(`Budu Verify`) 9항목 및 `did:web` 회사 도메인 증명
 
 ### 실증 & 운영
-- [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs) — 실제 Solana Mainnet x402 결제 TX, Devnet Squads v4 금고·`SpendingLimit` 생성 TX, 1클릭 웹 검증 링크 및 `curl` 재현 명령
+- [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs) — 실제 Solana Mainnet x402 결제 TX, Mainnet Squads v4 금고 생성·`SpendingLimit` 등록·실충전 TX, 1클릭 웹 검증 링크 및 `curl` 재현 명령
 - [**개발 · CI 검증 · 배포 및 서명**](Build-and-Release) — `npm run check` 파이프라인, macOS Apple Developer ID 서명·공증, Windows NSIS 빌드·코드 서명 정책, 앱 내 자동 업데이트, `budu-port` Docker 배포
 
 ---
