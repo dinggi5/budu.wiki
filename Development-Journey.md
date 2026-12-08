@@ -1,60 +1,45 @@
 # 개발 여정: 구상부터 실현까지 (Development Journey)
 
-<strong>부두(Budu)</strong>는 2026년 11월 21일 부산항 해운·물류 현장의 데이터 조달 문제를 조사하며 첫 설계를 시작한 뒤, 18일간의 집중 개발을 거쳐 **`v1.6.0`**(macOS 공증 · Windows 설치본 · Solana Mainnet 실결제 및 Squads v4 금고 실충전 완료)까지 발전해 온 오픈소스 프로젝트입니다.
+<strong>부두(Budu)</strong>는 2026년 5월 말 `x402` 프로토콜에 대한 관심으로 시작해 반년간 다듬어 온 로컬 AI 지갑 [**Kura (`dinggi5/kura`)**](https://github.com/dinggi5/kura)를 원천으로 삼아, 2026년 11월 공모전을 계기로 **Solana 기반 부산항 해운·물류 무역 특화 기업용 AI 지출 통제 인프라**로 전면 재설계·확장해 **`v1.6.0`**까지 완성해 온 오픈소스 프로젝트입니다.
 
-이 문서는 단순히 완성된 기능을 나열하는 대신, **처음 어떤 질문에서 출발했고, 무엇을 과감히 덜어냈으며, 개발 도중 마주한 실제 프로토콜 제약·크래시·보안 위협을 어떻게 실측과 코드로 해결했는지**를 시간순으로 정리합니다.
+이 문서는 단순히 완성된 기능을 나열하는 대신, **`Kura`에서 출발해 어떤 계기와 현장 조사를 거쳐 부두로 방향을 잡았고, 무엇을 이어받고 무엇을 바닥부터 새로 짰으며, 개발 도중 마주한 프로토콜 제약·크래시·보안 위협을 어떻게 실측과 코드로 해결했는지**를 시간순으로 정리합니다.
 
 ---
 
-## 1. 구상의 출발점 — 현장 조사에서 제품 방향 확정까지
+## 1. 구상의 출발점 — `Kura`에서 시작해 부산항 무역 특화까지
 
-### 1.1 처음 던진 질문: "AI에게 지갑을 그대로 맡기면 어떤 사고가 날까?"
-AI 에이전트가 `x402` 표준으로 유료 API를 호출하는 CLI 도구는 이미 등장하고 있었습니다. 하지만 기업 실무에서 AI 프로세스 안에 개인키를 함께 두면, 외부 웹페이지의 간접 프롬프트 인젝션이나 에이전트 오작동 한 번으로 자금이 통째로 빠져나갈 수 있습니다.
+### 1.1 원천 프로젝트: `x402`에 대한 관심에서 시작된 `Kura` (`2026년 5월 ~ 11월`)
+부두의 뿌리는 2026년 5월 말부터 개인적으로 개발해 온 오픈소스 로컬 AI 지갑 [**Kura (`dinggi5/kura`)**](https://github.com/dinggi5/kura)입니다. 평소 `x402` 결제 표준과 AI 에이전트 자율 결제에 깊은 관심을 두고, *"AI가 유료 API를 호출하더라도 개인키는 사용자 기기 밖으로 나가지 않고, 사람이 비밀번호와 한도로 승인하는 지갑"*을 Base·Arc(EVM) 환경에서 직접 만들기 시작했습니다.
 
-그래서 부두의 출발점은 <strong>"결제 기능"이 아니라 "지출 통제와 신뢰 경계"</strong>였습니다. AI 에이전트와 통신하는 네트워크 프로세스(`budu-mcp`)에서 개인키를 완전히 떼어 내고, 별도의 데스크톱 지갑(`Budu.app`)이 사람 승인 · 누적 한도 · 설정 무결성 · 감사 증빙을 통제하는 구조를 첫 원칙으로 세웠습니다.
+약 6개월간 `v0.1.0`부터 `v0.5.2`까지 15차례 릴리스를 거듭하며 **네트워크 프로세스(MCP 사이드카)와 키 보관 프로세스(Tauri 데스크톱 앱)의 2프로세스 분리, `~/.` 파일 IPC 순서 불변식, Argon2id + AES-256-GCM 로컬 암호화, 건당·일일 한도 통제, Apple Developer ID 공증 배포**라는 비수탁 AI 지갑의 핵심 토대를 직접 부딪히며 검증했습니다.
 
-### 1.2 부산항 현장·제도 조사가 바꾼 기획
-"어디서 이 지출 통제 지갑이 가장 절실한가"를 확인하기 위해 부산항 해운·물류 데이터 환경과 국내외 무역결제 실증 사례([`docs/RESEARCH-busan-trade.md`](https://github.com/dinggi5/budu/blob/main/docs/RESEARCH-busan-trade.md))를 조사하며 세 가지 현실을 확인했습니다.
+### 1.2 전환점: 공모전을 계기로 던진 질문 — "무역·물류 현장의 솔라나 인프라로 끝까지 가보자"
+`Kura`를 반년간 다듬어 오던 2026년 11월, 공모전을 마주하며 한 단계 더 깊은 질문을 던졌습니다. 범용 개인용 지갑에 머무르지 않고, **실제 산업 현장의 구체적인 고통을 푸는 무역 특화 솔라나 인프라**로 끝까지 밀고 나가 보자는 결심이었습니다.
+
+부산항 해운·물류 데이터 환경과 국내외 무역결제 실증 사례([`docs/RESEARCH-busan-trade.md`](https://github.com/dinggi5/budu/blob/main/docs/RESEARCH-busan-trade.md))를 조사하며 세 가지 현실을 확인했습니다.
 
 1. **데이터의 파편화와 체선 리스크**: 한국 수출입 물량의 <strong>99.7%</strong>가 해운을 통해 오가고 선박 체선(Demurrage)이 하루만 발생해도 수천만 원에서 억 단위 손실이 생기지만, 정작 중소 해운·물류사가 입항 준비 보고서 하나를 만들려면 기상청(파고) · 국립해양조사원(조석) · 해양수산부(선박운항)에 각각 가입해 API 키를 발급받거나 사이트를 일일이 열어야 했습니다.
 2. **송금 자체보다 병목은 «증빙과 내부통제»**: 국내외 스테이블코인 무역결제 실증 사례들을 살펴보니, 토큰을 전송하는 기술 자체보다 <strong>'어떤 거래가 어떤 서류·예산·승인 아래에서 일어났는지 감사와 회계로 연결하는 증빙 체계'</strong>가 실제 도입의 핵심이었습니다.
 3. **지금 바로 성립하는 실무 영역**: 거액 무역대금 결제 자체는 외환 제도 정비와 은행 컨소시엄의 영역이지만, AI 에이전트가 입항 판단을 위해 건당 <strong>0.06 USDC(약 80원)</strong>로 항만·기상 데이터를 사 오는 **무역 백오피스 소액 데이터 조달**은 기존 카드·PG 수수료 구조로는 성립하지 않아 `x402`와 솔라나의 가치가 가장 선명하게 드러나는 자리였습니다.
 
-### 1.3 초기에 과감히 덜어낸 것과 핵심으로 올린 것
-초기 기획 단계에서 모든 것을 한꺼번에 넣으려 하지 않고, **지금 진짜 작동하고 검증 가능한 구조**에 집중하기 위해 범위를 날카롭게 재정의했습니다.
+### 1.3 무엇을 이어받고, 무엇을 전면 재구축·덜어냈는가
+`Kura`에서 검증한 신뢰 경계 토대 위에 서되, 체인과 제품 성격이 달라진 만큼 결제 코어부터 기업 통제·실데이터·회계 증빙까지 전면 재설계했고, 당장 검증 불가능한 영역은 과감히 덜어냈습니다.
 
-| 초기 검토안 | 실제 선택한 방향 | 결정 이유 |
-| :--- | :--- | :--- |
-| **폐쇄형 자체 데이터 마켓** | 개방형 `x402` 표준 지갑 + 첫 실데이터 게이트웨이(`budu-port`) + 로컬 우선 디렉터리 | 특정 마켓에 종속되지 않아야 앞으로 등장할 국내외 해운·관세·IoT `x402` 판매자와 코드 수정 없이 연결됨 |
-| **선적 에스크로 컨트랙트** | 무역 백오피스 소액 결제 + 프로젝트(작업) 단위 예산 · 온체인 증빙 · ERP 전표 | 외환 규제 미개방 영역을 억지로 흉내 내기보다, 지금 즉시 실결제와 회계·감사까지 완결할 수 있는 워크플로를 우선 완성 |
-| **단일 프로세스 CLI 지갑** | OS 수준 2프로세스 분리(`Budu.app` ↔ `budu-mcp`) + 네이티브 데스크톱 앱 | 비개발자 실무자도 승인 창·한도·영수증·금고를 직관적으로 통제하고, AI 프로세스가 침해돼도 개인키를 구조적으로 격리 |
+| 구분 | 내용과 결정 이유 |
+| :--- | :--- |
+| **이어받은&nbsp;토대**<br><sub>Kura&nbsp;·&nbsp;2026.05–11</sub> | 2프로세스 분리(`Tauri` ↔ `MCP`) · 파일 IPC 불변식 · Argon2id/AES-256-GCM 로컬 암호화 · 건당/일일 한도 · Apple 공증 배포 경험.<br>6개월간 검증한 비수탁 보안 경계는 유지하되, 데이터 폴더·번들 ID·식별자를 완전히 분리해 컴파일 가드로 격리했습니다. |
+| **전면&nbsp;재구축**<br><sub>Budu&nbsp;·&nbsp;2026.11–12</sub> | **EVM(`Base`/`Arc` · `alloy`) 전면 제거 → Solana 결제 코어 바닥부터 재작성**(v0 4명령 손 직렬화·역파서·시뮬레이션·정산 확정) 및 **기업·무역 기능 전면 신설**(부산항 실데이터 게이트웨이·`Pay-on-Success`·수수료 원장, 프로젝트 예산, AI 키·위임장·영수증, 무서버 웹 검증기·`did:web`, 설정 보호 `seal.rs`, Squads v4 온체인 금고, 상시 AI 방어 3종, X25519 기밀 첨부, Windows 지원, 데이터 디렉터리·ERP 전표). |
+| **덜어낸&nbsp;구상**<br><sub>선택과&nbsp;집중</sub> | 폐쇄형 자체 마켓 대신 **개방형 `x402` + 로컬 우선 디렉터리**를, 선적 에스크로 컨트랙트 대신 **지금 즉시 실결제·감사·회계까지 완결되는 백오피스 소액 결제**를 택했습니다. |
 
 ---
 
-## 2. 구상에서 `v1.6.0`까지 — 6단계 진화 과정
+## 2. `Kura`에서 `Budu v1.6.0`까지 — 진화 과정
 
-부두는 한 번에 거대한 기능을 얹지 않고, **결제 코어 → AI 신원·위임 → 제3자 감사·변조 방어 → 온체인 금고·상시 AI 방어 → 크로스플랫폼·시뮬레이션·메인넷 실증 → 상업화 인프라**의 6단계로 계층을 쌓아 올렸습니다.
+부두는 `Kura`에서 다진 2프로세스 지갑 토대 위에서, **Solana 결제 코어 전면 재구축 → AI 신원·위임 → 제3자 감사·변조 방어 → 온체인 금고·상시 AI 방어 → 크로스플랫폼·시뮬레이션·메인넷 실증 → 상업화 인프라**의 6단계로 계층을 쌓아 올렸습니다.
 
-```mermaid
-flowchart TD
-    subgraph P1["초기 구축 · 기반 확립 (11/21 – 12/07)"]
-        direction LR
-        S1["1단계 · v1.0.0<br/>2프로세스 결제 코어<br/>v0 손 직렬화 · Devnet 실결제"]
-        S2["2단계 · v1.0.3–v1.2.2<br/>AI 키 · 위임장 · 응답 캐시<br/>브랜드 · Apple 공증 배포"]
-        S3["3단계 · v1.3.0–v1.3.5<br/>무서버 웹 검증기 · 설정 보호<br/>공공 실데이터 · 400줄 모듈화"]
-        S1 --> S2 --> S3
-    end
-
-    subgraph P2["기업 통제 · 크로스플랫폼 · 상업화 (12/07 – 12/08)"]
-        direction LR
-        S4["4단계 · v1.4.0–v1.4.2<br/>Squads v4 온체인 금고<br/>연타·유사주소·출처추적 방어"]
-        S5["5단계 · v1.5.0–v1.5.3<br/>Windows · 시뮬레이션 · Pay-on-Success<br/>X25519 기밀 · Mainnet 실증"]
-        S6["6단계 · v1.6.0<br/>수수료 10% 원장 · 데이터 디렉터리<br/>무역 경비 ERP 전표 · 공식 위키"]
-        S4 --> S5 --> S6
-    end
-
-    P1 --> P2
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/dinggi5/budu/images/development-journey.svg" width="100%" alt="Kura에서 부두(Budu) v1.6.0까지의 개발 여정" />
+</p>
 
 ### 1단계 · 결제 코어와 프로세스 분리 (`11/21 – 11/27` · `v1.0.0`)
 - **2프로세스 신뢰 경계 확립**: 네트워크와 `402` 파싱을 담당하는 `budu-mcp`(키 없음)와 개인키 암호화 보관·서명을 맡는 `Budu.app`을 `~/.budu/` 파일 IPC로 분리했습니다.
@@ -69,7 +54,7 @@ flowchart TD
 ### 3단계 · 제3자 감사 검증 · 설정 변조 방어 · 공공 실데이터 (`12/04 – 12/07` · `v1.3.0` → `v1.3.5`)
 - **무서버 웹 검증기와 `did:web` 회사 신원 (`v1.3.0`)**: 결제 메모에 위임장 해시(`budu:<hash>:<nonce>`)를 앵커링하고, 회사 도메인 `/.well-known/budu.json` 증명과 브라우저 정적 검증기([`Budu Verify`](https://dinggi5.github.io/budu/))를 배포해 제3자가 서버 없이 솔라나 RPC와 도메인을 직접 대조하도록 만들었습니다.
 - **설정 변조 탐지 (`v1.3.2`)**: 지갑 계정 0 키로 한도·화이트리스트·에이전트 등록부를 서명하는 설정 보호([`seal.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/seal.rs))와 `wallet.enc` v4 AES-GCM AAD 표식을 도입해, 앱 외부에서 설정을 완화하거나 보호 기록을 지우면 즉시 자율 결제를 중단하도록 막았습니다.
-- **공공 실데이터 · CI · 대규모 모듈화 (`v1.3.3` – `v1.3.5`)**: 공유 코드를 정식 크레이트 `budu-shared`로 분리하고 GitHub Actions CI를 가동했습니다. 기상청 파고 · 국립해양조사원 조석 · 해양수산부 선박운항 3개 기관 실데이터를 연동하고 `budu-port` 메인넷(PayAI) 지원을 열었으며, 전체 코드베이스 4개 영역 보안 감사와 **전 비테스트 파일 400줄 이하 리팩토링**, 약관·개인정보 처리방침([`TERMS.md`](https://github.com/dinggi5/budu/blob/main/TERMS.md) · [`PRIVACY.md`](https://github.com/dinggi5/budu/blob/main/PRIVACY.md))을 마무리했습니다.
+- **공공 실데이터 · CI · 전면 보안 감사 (`v1.3.3` – `v1.3.5`)**: 공유 코드를 정식 크레이트 `budu-shared`로 분리하고 GitHub Actions CI를 가동했습니다. 기상청 파고 · 국립해양조사원 조석 · 해양수산부 선박운항 3개 기관 실데이터를 연동하고 `budu-port` 메인넷(PayAI) 지원을 열었으며, 결제 코어·지갑·화면·판매 서버 4개 영역 전면 보안 감사와 약관·개인정보 처리방침([`TERMS.md`](https://github.com/dinggi5/budu/blob/main/TERMS.md) · [`PRIVACY.md`](https://github.com/dinggi5/budu/blob/main/PRIVACY.md))을 마무리했습니다.
 
 ### 4단계 · Squads v4 온체인 금고 & 상시 AI 방어 3종 (`12/07 – 12/08` · `v1.4.0` → `v1.4.2`)
 - **Squads v4 비즈니스 금고 (`v1.4.0`)**: 회사 본체 자금을 온체인 멀티시그 금고에 분리 보관하고, 부두 운영 지갑은 온체인 `SpendingLimit` 안에서만 충전하는 구조를 SDK 없이 Borsh/PDA 손 직렬화로 직접 구현([`vault/protocol.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/vault/protocol.rs))해 전용 «비즈니스» 화면에 통합했습니다.
@@ -129,44 +114,43 @@ flowchart TD
 
 ## 4. 품질을 지킨 개발 규율과 검증 성장 추이
 
-짧은 기간에 24회 릴리스를 거듭하면서도 결제 코어와 보안 경계의 안정성을 지키기 위해 다음 네 가지 규율을 끝까지 유지했습니다.
+짧은 기간에 24회 릴리스를 거듭하면서도 결제 코어와 보안 경계의 안정성을 지키기 위해 다음 세 가지 규율을 끝까지 유지했습니다.
 
 1. **기능 단위 PR · `main` 보호 · Rebase 머지**: `main` 직접 푸시를 막고 기능 하나당 독립 PR(총 97건 머지)로 분리했습니다. 모든 PR은 7종 표준 라벨(`Feature · Bug · Security · Design · Refactor · Docs · Maintenance`)과 비개발자도 읽을 수 있는 변경 설명, 독립적인 코드·보안 리뷰, 그리고 CI 통과를 거친 뒤 머지했습니다.
-2. **비테스트 전 소스 파일 400줄 이하 상한**: 코드가 커질 때마다 1,000줄이 넘어가던 핵심 파일(`policy.rs`, `history.rs`, `server.mjs`, `SettingsScreen.tsx` 등)을 역할별 하위 모듈과 정식 공유 크레이트(`budu-shared`)로 분리했습니다. 현재 `v1.6.0` 기준 전체 비테스트 소스 파일의 최대 길이는 **400줄 이하**(`svm_x402.rs` 398줄 · `flow.rs` 399줄 · `vault.rs` 400줄)입니다.
-3. **매 커밋 8단계 크로스플랫폼 CI (`npm run check`)**: 디자인 규칙 → `tsc` → 3개 Rust 크레이트(`budu-shared` · `budu-mcp` · `src-tauri`) `clippy -D warnings` 및 단위 테스트 → `budu-port` 파서·정산·원장 테스트 → `Budu Verify` Rust↔JS 교차 테스트를 macOS · Windows 러너에서 매 커밋 검증합니다.
-4. **정직한 한계 공개**: 현재 구현의 범위와 OS 경계 밖 한계는 과장하지 않고 [**보안 모델 · 남아 있는 한계**](Security-Model#4-남아-있는-한계)에 8가지 항목으로 투명하게 기록했습니다.
+2. **매 커밋 8단계 크로스플랫폼 CI (`npm run check`)**: 디자인 규칙 → `tsc` → 3개 Rust 크레이트(`budu-shared` · `budu-mcp` · `src-tauri`) `clippy -D warnings` 및 단위 테스트 → `budu-port` 파서·정산·원장 테스트 → `Budu Verify` Rust↔JS 교차 테스트를 macOS · Windows 러너에서 매 커밋 검증합니다.
+3. **정직한 한계 공개**: 현재 구현의 범위와 OS 경계 밖 한계는 과장하지 않고 [**보안 모델 · 남아 있는 한계**](Security-Model#4-남아-있는-한계)에 8가지 항목으로 투명하게 기록했습니다.
 
 ### 마일스톤별 자동화 테스트 성장 추이
 
-| 시점 (릴리스) | 오프라인 자동 테스트 | 주요 추가 검증 범위 |
+| 버전 | 테스트 | 주요 추가 검증 범위 |
 | :--- | :---: | :--- |
-| **`v1.0.0`** (`11-27`) | **340건** | v0 4명령 손 직렬화·골든 벡터 일치, 프로젝트 예산, 온체인 정산 확정·환불, 직접 송금 |
-| **`v1.1.0`** (`11-30`) | **375건** | 에이전트 Ed25519 키 서명, Offchain Message v0 위임장 사슬, 조달 영수증 |
-| **`v1.4.0`** (`12-07`) | **436건** | `budu-shared` 중복 제거 후 `Budu Verify` 21건 + `seal.rs` + Squads v4 PDA·Borsh 역파서 |
-| **`v1.4.2`** (`12-08`) | **497건** | 연타 차단 · 판매자 주소 고정 · 유사 주소(`similar.rs`) · 외부 출처 추적(`taint.rs`) |
-| **`v1.5.0`** (`12-08`) | **515건** | Windows 코어·트레이·Win32 Job Object · **macOS + Windows CI 매트릭스 가동** |
-| **`v1.5.2`** (`12-08`) | **532건** | 서명 전 동일 슬롯 `simulateTransaction` · `Pay-on-Success` · 원천 메타 영수증 |
-| **`v1.5.3`** (`12-08`) | **551건** | `X25519` · 솔트 `SHA-256` 기밀 첨부(Rust↔WebCrypto 교차 벡터) · Windows NTFS ACL |
-| **`v1.6.0`** (`12-08`) | **562건** | `budu-port` 수수료 10% 원장·2단계 정산 · 데이터 디렉터리 SSRF 차단 · 정수 환율 ERP 전표 |
+| **`v1.0.0`**<br><sub>11.27</sub> | **340건** | v0 4명령 손 직렬화·골든 벡터 일치, 프로젝트 예산, 온체인 정산 확정·환불, 직접 송금 |
+| **`v1.1.0`**<br><sub>11.30</sub> | **375건** | 에이전트 Ed25519 키 서명, Offchain Message v0 위임장 사슬, 조달 영수증 |
+| **`v1.4.0`**<br><sub>12.07</sub> | **436건** | `budu-shared` 중복 제거 후 `Budu Verify` 21건 + `seal.rs` + Squads v4 PDA·Borsh 역파서 |
+| **`v1.4.2`**<br><sub>12.08</sub> | **497건** | 연타 차단 · 판매자 주소 고정 · 유사 주소(`similar.rs`) · 외부 출처 추적(`taint.rs`) |
+| **`v1.5.0`**<br><sub>12.08</sub> | **515건** | Windows 코어·트레이·Win32 Job Object · **macOS + Windows CI 매트릭스 가동** |
+| **`v1.5.2`**<br><sub>12.08</sub> | **532건** | 서명 전 동일 슬롯 `simulateTransaction` · `Pay-on-Success` · 원천 메타 영수증 |
+| **`v1.5.3`**<br><sub>12.08</sub> | **551건** | `X25519` · 솔트 `SHA-256` 기밀 첨부(Rust↔WebCrypto 교차 벡터) · Windows NTFS ACL |
+| **`v1.6.0`**<br><sub>12.08</sub> | **562건** | `budu-port` 수수료 10% 원장·2단계 정산 · 데이터 디렉터리 SSRF 차단 · 정수 환율 ERP 전표 |
 
 ---
 
 ## 5. 버전별 주요 릴리스 이력 (`v1.0.0` → `v1.6.0`)
 
-전체 24개 정식 태그 릴리스의 흐름을 마일스톤 단위로 정리했습니다. 각 링크에서 당시 릴리스 노트와 배포 산출물을 확인할 수 있습니다.
+전체 24개 정식 태그 릴리스의 흐름을 마일스톤 단위로 정리했습니다. 각 버전 링크에서 당시 릴리스 노트와 배포 산출물을 확인할 수 있습니다.
 
-| 버전 구간 | 날짜 | 핵심 변화 |
-| :--- | :--- | :--- |
-| [**`v1.0.0`**](https://github.com/dinggi5/budu/releases/tag/v1.0.0) | `2026-11-27` | 최초 공개 — 2프로세스 분리, Solana v0 4명령 손 직렬화·역파서, 프로젝트 예산, 정산 온체인 확정·만료 환불, USDC·SOL 직접 송금, 2색·4단계 타이포 체계 |
-| [**`v1.0.1`**](https://github.com/dinggi5/budu/releases/tag/v1.0.1) – [**`v1.0.3`**](https://github.com/dinggi5/budu/releases/tag/v1.0.3) | `11-28` ~ `11-30` | 네트워크별 한도, 승인 요청 바꿔치기 차단, 보관 파일 체인 확정·환불, Apple Developer ID 서명·공증 배포 스크립트(`release.sh`) 구축 |
-| [**`v1.1.0`**](https://github.com/dinggi5/budu/releases/tag/v1.1.0) – [**`v1.1.2`**](https://github.com/dinggi5/budu/releases/tag/v1.1.2) | `11-30` ~ `12-01` | AI 에이전트별 Ed25519 키, 서명된 AI 예산(위임장), 조달 영수증, Claude Code · Codex · Antigravity 연동 |
-| [**`v1.2.0`**](https://github.com/dinggi5/budu/releases/tag/v1.2.0) – [**`v1.2.2`**](https://github.com/dinggi5/budu/releases/tag/v1.2.2) | `12-01` ~ `12-03` | `Cache-Control` 응답 캐시·절약액 집계, 입항 묶음 브리핑(`0.06 USDC`), 기하 갈매기 아이콘·구 부산기 블루·항만 버밀리온, 다중 계정 관리, `packages/` 구조 개편 |
-| [**`v1.3.0`**](https://github.com/dinggi5/budu/releases/tag/v1.3.0) – [**`v1.3.2`**](https://github.com/dinggi5/budu/releases/tag/v1.3.2) | `12-04` ~ `12-05` | 결제 메모 위임장 해시, `did:web` 회사 도메인 증명, 무서버 웹 검증기(`Budu Verify`), AI별 내역·캐시 격리, 계정 0 서명 설정 보호(`seal.rs` · `wallet.enc` v4 AAD) |
-| [**`v1.3.3`**](https://github.com/dinggi5/budu/releases/tag/v1.3.3) – [**`v1.3.5`**](https://github.com/dinggi5/budu/releases/tag/v1.3.5) | `12-06` ~ `12-07` | `budu-shared` 크레이트 정식화, GitHub Actions CI, 기상청·국립해양조사원·해양수산부 실데이터 연동, `budu-port` 메인넷(PayAI), 전 파일 400줄 이하 모듈화·전면 보안 감사, 약관·개인정보 처리방침 |
-| [**`v1.4.0`**](https://github.com/dinggi5/budu/releases/tag/v1.4.0) – [**`v1.4.2`**](https://github.com/dinggi5/budu/releases/tag/v1.4.2) | `12-07` ~ `12-08` | Squads v4 온체인 비즈니스 금고(`SpendingLimit` 충전), 위임장 헤더 최소 공개, 상시 방어 3종(연타·주소 고정 / 유사 주소 경고 / 외부 출처 추적), 거래처 주소록·빈 토큰 계정 회수·표시 통화 |
-| [**`v1.5.0`**](https://github.com/dinggi5/budu/releases/tag/v1.5.0) – [**`v1.5.1`**](https://github.com/dinggi5/budu/releases/tag/v1.5.1) | `12-08` | Windows 정식 지원·CI 매트릭스·NSIS 설치본 자동 빌드, SignPath 코드 서명 신청, 보유 SPL·Token-2022(PYUSD·USDG) fail-closed 송금, Ed25519 서명 검증 앱 내 자동 업데이트(`FINANCE_GATE`) |
-| [**`v1.5.2`**](https://github.com/dinggi5/budu/releases/tag/v1.5.2) – [**`v1.5.3`**](https://github.com/dinggi5/budu/releases/tag/v1.5.3) | `12-08` | 서명 전 동일 슬롯 `simulateTransaction`, `Pay-on-Success` 9.5초 정산, 원천 메타 영수증(`source_hash` · `verify_url`), X25519·SHA-256 기밀 첨부 및 검증기 9항목 복호화, **Solana Mainnet x402 실결제 및 Squads v4 금고 실충전 완료** |
-| [**`v1.6.0`**](https://github.com/dinggi5/budu/releases/tag/v1.6.0) | `12-08` | `budu-port` x402 수수료(10%) 원장·2단계 공급사 정산, 무역·항만 데이터 디렉터리(`UN/LOCODE`), 선박·항차·`B/L` 무역 경비 정산서 및 더존·QuickBooks·CargoWise ERP 전표, 4개 카테고리 아코디언 도움말, 기술·보안 위키 구축 |
+| 버전&nbsp;·&nbsp;날짜 | 핵심 변화 |
+| :--- | :--- |
+| [**`v1.0.0`**](https://github.com/dinggi5/budu/releases/tag/v1.0.0)<br><sub>2026.11.27</sub> | 최초 공개 — 2프로세스 분리, Solana v0 4명령 손 직렬화·역파서, 프로젝트 예산, 정산 온체인 확정·만료 환불, USDC·SOL 직접 송금, 2색·4단계 타이포 체계 |
+| [**`v1.0.1`**](https://github.com/dinggi5/budu/releases/tag/v1.0.1)&nbsp;–&nbsp;[**`v1.0.3`**](https://github.com/dinggi5/budu/releases/tag/v1.0.3)<br><sub>11.28&nbsp;–&nbsp;11.30</sub> | 네트워크별 한도, 승인 요청 바꿔치기 차단, 보관 파일 체인 확정·환불, Apple Developer ID 서명·공증 배포 스크립트(`release.sh`) 구축 |
+| [**`v1.1.0`**](https://github.com/dinggi5/budu/releases/tag/v1.1.0)&nbsp;–&nbsp;[**`v1.1.2`**](https://github.com/dinggi5/budu/releases/tag/v1.1.2)<br><sub>11.30&nbsp;–&nbsp;12.01</sub> | AI 에이전트별 Ed25519 키, 서명된 AI 예산(위임장), 조달 영수증, Claude Code · Codex · Antigravity 연동 |
+| [**`v1.2.0`**](https://github.com/dinggi5/budu/releases/tag/v1.2.0)&nbsp;–&nbsp;[**`v1.2.2`**](https://github.com/dinggi5/budu/releases/tag/v1.2.2)<br><sub>12.01&nbsp;–&nbsp;12.03</sub> | `Cache-Control` 응답 캐시·절약액 집계, 입항 묶음 브리핑(`0.06 USDC`), 기하 갈매기 아이콘·구 부산기 블루·항만 버밀리온, 다중 계정 관리, `packages/` 구조 개편 |
+| [**`v1.3.0`**](https://github.com/dinggi5/budu/releases/tag/v1.3.0)&nbsp;–&nbsp;[**`v1.3.2`**](https://github.com/dinggi5/budu/releases/tag/v1.3.2)<br><sub>12.04&nbsp;–&nbsp;12.05</sub> | 결제 메모 위임장 해시, `did:web` 회사 도메인 증명, 무서버 웹 검증기(`Budu Verify`), AI별 내역·캐시 격리, 계정 0 서명 설정 보호(`seal.rs` · `wallet.enc` v4 AAD) |
+| [**`v1.3.3`**](https://github.com/dinggi5/budu/releases/tag/v1.3.3)&nbsp;–&nbsp;[**`v1.3.5`**](https://github.com/dinggi5/budu/releases/tag/v1.3.5)<br><sub>12.06&nbsp;–&nbsp;12.07</sub> | `budu-shared` 크레이트 정식화, GitHub Actions CI, 기상청·국립해양조사원·해양수산부 실데이터 연동, `budu-port` 메인넷(PayAI), 전면 보안 감사, 약관·개인정보 처리방침 |
+| [**`v1.4.0`**](https://github.com/dinggi5/budu/releases/tag/v1.4.0)&nbsp;–&nbsp;[**`v1.4.2`**](https://github.com/dinggi5/budu/releases/tag/v1.4.2)<br><sub>12.07&nbsp;–&nbsp;12.08</sub> | Squads v4 온체인 비즈니스 금고(`SpendingLimit` 충전), 위임장 헤더 최소 공개, 상시 방어 3종(연타·주소 고정 / 유사 주소 경고 / 외부 출처 추적), 거래처 주소록·빈 토큰 계정 회수·표시 통화 |
+| [**`v1.5.0`**](https://github.com/dinggi5/budu/releases/tag/v1.5.0)&nbsp;–&nbsp;[**`v1.5.1`**](https://github.com/dinggi5/budu/releases/tag/v1.5.1)<br><sub>12.08</sub> | Windows 정식 지원·CI 매트릭스·NSIS 설치본 자동 빌드, SignPath 코드 서명 신청, 보유 SPL·Token-2022(PYUSD·USDG) fail-closed 송금, Ed25519 서명 검증 앱 내 자동 업데이트(`FINANCE_GATE`) |
+| [**`v1.5.2`**](https://github.com/dinggi5/budu/releases/tag/v1.5.2)&nbsp;–&nbsp;[**`v1.5.3`**](https://github.com/dinggi5/budu/releases/tag/v1.5.3)<br><sub>12.08</sub> | 서명 전 동일 슬롯 `simulateTransaction`, `Pay-on-Success` 9.5초 정산, 원천 메타 영수증(`source_hash` · `verify_url`), X25519·SHA-256 기밀 첨부 및 검증기 9항목 복호화, **Solana Mainnet x402 실결제 및 Squads v4 금고 실충전 완료** |
+| [**`v1.6.0`**](https://github.com/dinggi5/budu/releases/tag/v1.6.0)<br><sub>12.08</sub> | `budu-port` x402 수수료(10%) 원장·2단계 공급사 정산, 무역·항만 데이터 디렉터리(`UN/LOCODE`), 선박·항차·`B/L` 무역 경비 정산서 및 더존·QuickBooks·CargoWise ERP 전표, 4개 카테고리 아코디언 도움말, 기술·보안 위키 구축 |
 
 ---
 

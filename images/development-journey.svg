@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 396" width="860" height="396" role="img" aria-label="Kura에서 부두(Budu) v1.6.0까지의 개발 여정">
+  <title>Kura에서 부두(Budu) v1.6.0까지의 개발 여정</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#004B95" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#8FA1B5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+      .eyebrow { font-size: 11px; font-weight: 600; fill: #004B95; }
+      .eyebrow-white { font-size: 11px; font-weight: 600; fill: #B7D4F2; }
+      .title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .title-white { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .sub { font-size: 11.2px; font-weight: 400; fill: #64748B; }
+      .sub-white { font-size: 11.2px; font-weight: 400; fill: #D6E6F7; }
+      .label-blue { font-size: 11.5px; font-weight: 600; fill: #004B95; }
+      .meta { font-size: 11px; font-weight: 500; fill: #64748B; }
+    </style>
+  </defs>
+
+  <!-- Clean white canvas so it stays crisp on both GitHub light & dark modes -->
+  <rect x="0" y="0" width="860" height="396" rx="14" fill="#FFFFFF"/>
+
+  <!-- Origin Card: Kura -->
+  <rect x="24" y="22" width="812" height="68" rx="12" fill="#F4F8FC" stroke="#BFD4EA" stroke-width="1.4"/>
+  <rect x="42" y="43" width="124" height="26" rx="13" fill="#FFFFFF" stroke="#BFD4EA" stroke-width="1"/>
+  <text x="104" y="60" text-anchor="middle" class="font eyebrow">원천 · 2026.05–11</text>
+  <text x="184" y="50" text-anchor="start" class="font title">Kura — x402 로컬 AI 지갑</text>
+  <text x="184" y="71" text-anchor="start" class="font sub">2프로세스 분리(Tauri ↔ MCP) · 파일 IPC · 비밀번호 승인 · 한도 통제 · Apple 공증 배포</text>
+  <text x="814" y="50" text-anchor="end" class="font meta">Base · Arc · v0.1.0 – v0.5.2</text>
+
+  <!-- Pivot Arrow: Kura -> Stage 1 (true chronological start) -->
+  <line x1="148" y1="90" x2="148" y2="132" stroke="#004B95" stroke-width="1.7" marker-end="url(#arrow-blue)"/>
+  <text x="163" y="115" text-anchor="start" class="font label-blue">공모전 계기 · Solana 전환 &amp; 부산항 무역 특화</text>
+
+  <!-- Row 1 · Stage 1 -->
+  <rect x="24" y="138" width="248" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.4"/>
+  <text x="148" y="161" text-anchor="middle" class="font eyebrow">1단계 · v1.0.0</text>
+  <text x="148" y="184" text-anchor="middle" class="font title">Solana 결제 코어 재구축</text>
+  <text x="148" y="204" text-anchor="middle" class="font sub">EVM 제거 · v0 4명령 손 직렬화</text>
+  <text x="148" y="220" text-anchor="middle" class="font sub">골든 벡터 일치 · Devnet 실결제</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="274" y1="185" x2="302" y2="185" stroke="#8FA1B5" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Row 1 · Stage 2 -->
+  <rect x="306" y="138" width="248" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.4"/>
+  <text x="430" y="161" text-anchor="middle" class="font eyebrow">2단계 · v1.0.3 – 1.2.2</text>
+  <text x="430" y="184" text-anchor="middle" class="font title">AI 신원 · 위임 · 공증 배포</text>
+  <text x="430" y="204" text-anchor="middle" class="font sub">에이전트 키 · 위임장 · 응답 캐시</text>
+  <text x="430" y="220" text-anchor="middle" class="font sub">부산 블루 브랜드 · Apple 공증</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="556" y1="185" x2="584" y2="185" stroke="#8FA1B5" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Row 1 · Stage 3 -->
+  <rect x="588" y="138" width="248" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.4"/>
+  <text x="712" y="161" text-anchor="middle" class="font eyebrow">3단계 · v1.3.0 – 1.3.5</text>
+  <text x="712" y="184" text-anchor="middle" class="font title">검증 · 변조 방어 · 실데이터</text>
+  <text x="712" y="204" text-anchor="middle" class="font sub">무서버 웹 검증기 · 설정 보호(seal)</text>
+  <text x="712" y="220" text-anchor="middle" class="font sub">공공 3개 기관 실데이터 · 공유 크레이트</text>
+
+  <!-- Connector Row 1 (Stage 3) -> Row 2 (Stage 4) -->
+  <path d="M 712 232 L 712 247 Q 712 255 704 255 L 156 255 Q 148 255 148 263 L 148 273" fill="none" stroke="#8FA1B5" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Row 2 · Stage 4 -->
+  <rect x="24" y="278" width="248" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.4"/>
+  <text x="148" y="301" text-anchor="middle" class="font eyebrow">4단계 · v1.4.0 – 1.4.2</text>
+  <text x="148" y="324" text-anchor="middle" class="font title">온체인 금고 · 상시 AI 방어</text>
+  <text x="148" y="344" text-anchor="middle" class="font sub">Squads v4 SpendingLimit 충전</text>
+  <text x="148" y="360" text-anchor="middle" class="font sub">연타 · 유사주소 · 외부 출처 추적</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="274" y1="325" x2="302" y2="325" stroke="#8FA1B5" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Row 2 · Stage 5 -->
+  <rect x="306" y="278" width="248" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1.4"/>
+  <text x="430" y="301" text-anchor="middle" class="font eyebrow">5단계 · v1.5.0 – 1.5.3</text>
+  <text x="430" y="324" text-anchor="middle" class="font title">멀티OS · 시뮬레이션 · 메인넷</text>
+  <text x="430" y="344" text-anchor="middle" class="font sub">Windows · 시뮬레이션 · 성공 후 정산</text>
+  <text x="430" y="360" text-anchor="middle" class="font sub">X25519 기밀 · Mainnet 실결제/금고</text>
+
+  <!-- Arrow 5 -> 6 (Primary Brand Blue) -->
+  <line x1="556" y1="325" x2="584" y2="325" stroke="#004B95" stroke-width="1.7" marker-end="url(#arrow-blue)"/>
+
+  <!-- Row 2 · Stage 6 (Primary Brand Blue Hero Card) -->
+  <rect x="588" y="276" width="248" height="98" rx="14" fill="#004B95"/>
+  <text x="712" y="301" text-anchor="middle" class="font eyebrow-white">6단계 · v1.6.0</text>
+  <text x="712" y="324" text-anchor="middle" class="font title-white">상업화 기반 · 공식 위키</text>
+  <text x="712" y="344" text-anchor="middle" class="font sub-white">수수료 10% 원장 · 데이터 디렉터리</text>
+  <text x="712" y="360" text-anchor="middle" class="font sub-white">무역 경비 ERP 전표 · CI 562건</text>
+</svg>
