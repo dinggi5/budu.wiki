@@ -1,6 +1,7 @@
 ### 부두 Budu Wiki
 
 - [**홈 (Overview)**](Home)
+- [개발 여정: 구상부터 실현까지](Development-Journey)
 
 #### 아키텍처
 - [시스템 아키텍처 & 신뢰 경계](Architecture)

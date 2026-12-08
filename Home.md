@@ -14,13 +14,17 @@ AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, 
 
 | 누구인가요? | 추천 순서 |
 | :--- | :--- |
-| **보안 검토자 · 심사위원** | [보안 모델 · 다층 방어 · 한계](Security-Model) → [공격 시나리오 테스트 (B01–B19)](Security-Test-Matrix) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) |
-| **기업 도입 · 감사 담당자** | [Squads v4 온체인 금고](Squads-v4-Vault) → [위임장 · 원천 증빙 · X25519 · 웹 검증기](Identity-Verification-and-Privacy) → [부두 웹 검증기 직접 열기](https://dinggi5.github.io/budu/) |
+| **처음 보는 분 · 심사위원** | [개발 여정: 구상부터 실현까지](Development-Journey) → [보안 모델 · 다층 방어 · 한계](Security-Model) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) |
+| **보안 검토자 · 감사 담당자** | [보안 모델 · 다층 방어 · 한계](Security-Model) → [공격 시나리오 테스트 (B01–B19)](Security-Test-Matrix) → [위임장 · 원천 증빙 · X25519 · 웹 검증기](Identity-Verification-and-Privacy) |
+| **기업 도입 담당자** | [Squads v4 온체인 금고](Squads-v4-Vault) → [로드맵 및 확장 전략](Roadmap) → [부두 웹 검증기 직접 열기](https://dinggi5.github.io/budu/) |
 | **개발자 · 기여자** | [시스템 아키텍처 & 신뢰 경계](Architecture) → [x402 결제 · 시뮬레이션 · 정산](x402-Payment-and-Settlement) → [개발 · CI 검증 · 배포 및 서명](Build-and-Release) |
 
 ---
 
 ## 문서 목차
+
+### 프로젝트 스토리
+- [**개발 여정: 구상부터 실현까지**](Development-Journey) — 부산항 현장 조사에서 방향을 잡은 과정, 6단계 진화(`v1.0.0` → `v1.6.0`), 실측과 시행착오가 만든 7가지 엔지니어링 결정, 400줄 규율·562건 테스트 성장 추이 및 24회 릴리스 이력
 
 ### 아키텍처 & 프로토콜
 - [**시스템 아키텍처 & 신뢰 경계**](Architecture) — 3개 프로세스 분리(`Budu.app` · `budu-mcp` · `budu-port`), 결제 수명주기 시퀀스, 코드베이스 모듈 지도, `~/.budu/` 파일 명세
@@ -28,8 +32,8 @@ AI 에이전트가 `x402` 표준으로 유료 데이터를 직접 구매하되, 
 - [**Squads v4 온체인 금고**](Squads-v4-Vault) — 페이실리테이터 실측에 따른 «금고 → 운영 지갑 충전» 설계, Vault PDA / `SpendingLimit` Borsh 직렬화 및 역파서 검증
 
 ### 보안 & 검증
-- [**보안 모델 · 다층 방어 · 한계**](Security-Model) — 주체별 위협 모델, 설정 보호(`seal.rs` · `wallet.enc` v4 AAD), 상시 안전장치(연타 차단 · 주소 고정 · 유사 주소 경고 · 외부 응답 출처 추적), 현재 v1.5.3에 남아 있는 8가지 한계
-- [**공격 시나리오 테스트 (B01–B19)**](Security-Test-Matrix) — 공격 경로별 기대 결과 · 구현 코드 · 자동 테스트 매핑 및 CI 551건 재현 방법
+- [**보안 모델 · 다층 방어 · 한계**](Security-Model) — 주체별 위협 모델, 설정 보호(`seal.rs` · `wallet.enc` v4 AAD), 상시 안전장치(연타 차단 · 주소 고정 · 유사 주소 경고 · 외부 응답 출처 추적), 현재 `v1.6.0`에 남아 있는 8가지 한계
+- [**공격 시나리오 테스트 (B01–B19)**](Security-Test-Matrix) — 공격 경로별 기대 결과 · 구현 코드 · 자동 테스트 매핑 및 CI 562건 재현 방법
 
 ### 신원 · 감사 · 프라이버시
 - [**위임장 · 원천 증빙 · X25519 · 웹 검증기**](Identity-Verification-and-Privacy) — 에이전트 Ed25519 키, Solana Offchain Message v0 위임장·조달 영수증, 원천 API `source_hash`·`verify_url`, 기밀 데이터 솔트 SHA-256 / X25519 암호화 첨부, 무서버 웹 검증기(`Budu Verify`) 9항목 및 `did:web` 회사 도메인 증명
