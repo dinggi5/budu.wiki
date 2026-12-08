@@ -79,8 +79,8 @@ x402 판매자 (budu-port 및 모든 개방형 x402 데이터 서버)
 ### 연결 순서 (`app.squads.so`)
 1. [`app.squads.so`](https://app.squads.so)에 회사 관리자 지갑을 연결해(WalletConnect QR · USB 하드웨어 · 브라우저 확장) 멀티시그 금고를 생성합니다.
 2. 생성된 **Vault 입금 주소**로 회사 USDC를 입금합니다.
-3. Squads의 **Spending Limits** 메뉴에서 `USDC` 한도를 만들고, **Member(사용 권한)**에 부두 지갑 주소를 등록합니다(부두 지갑에는 일반 멀티시그 투표·실행 권한을 주지 않습니다).
-4. 부두 앱(Mainnet) 왼쪽 메뉴의 **비즈니스** 화면에서 Squads **멀티시그 주소(`Multisig PDA`)**를 입력하고 **«한도 찾기» → «금고 연결»**을 누릅니다. 연결 이후에는 관리자 지갑을 꺼내지 않고도 부두 앱 안에서 한도 내 즉시 충전할 수 있습니다.
+3. Squads의 **Spending Limits** 메뉴에서 `USDC` 한도를 만들고, <strong>Member(사용 권한)</strong>에 부두 지갑 주소를 등록합니다(부두 지갑에는 일반 멀티시그 투표·실행 권한을 주지 않습니다).
+4. 부두 앱(Mainnet) 왼쪽 메뉴의 **비즈니스** 화면에서 Squads <strong>멀티시그 주소(<code>Multisig PDA</code>)</strong>를 입력하고 <strong>«한도 찾기» → «금고 연결»</strong>을 누릅니다. 연결 이후에는 관리자 지갑을 꺼내지 않고도 부두 앱 안에서 한도 내 즉시 충전할 수 있습니다.
 
 ---
 
