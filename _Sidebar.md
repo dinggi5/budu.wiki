@@ -14,9 +14,10 @@
 #### 신원 · 감사 · 프라이버시
 - [위임장 · 원천 증빙 · X25519 · 웹 검증기](Identity-Verification-and-Privacy)
 
-#### 실증 · 운영
+#### 실증 · 운영 · 로드맵
 - [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs)
 - [개발 · CI 검증 · 배포 및 서명](Build-and-Release)
+- [로드맵 및 확장 전략](Roadmap)
 
 ---
 
