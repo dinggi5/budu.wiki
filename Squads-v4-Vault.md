@@ -64,6 +64,26 @@ x402 판매자 (budu-port 및 모든 개방형 x402 데이터 서버)
 
 ---
 
-## 4. 온체인 실증 기록
+## 4. 메인넷 회사 금고 구성 및 연결 안내
+
+실제 회사 자금 보호를 위해 **1클릭 테스트 금고 생성은 Devnet에서만 허용**하며, **Mainnet**에서는 회사 관리자 지갑(하드웨어 지갑 · 멀티시그)으로 만든 Squads 금고를 연결하도록 강제합니다. 부두 지갑이 금고의 단독 주인(1/1 관리자)까지 겸하면 운영 PC가 탈취됐을 때 `SpendingLimit`을 직접 해제할 수 있어 금고 분리 의미가 사라지기 때문입니다.
+
+### 역할 분리 (3계층)
+
+| 역할 | 담당 지갑 | 보관 자산 · 권한 |
+| :--- | :--- | :--- |
+| **금고 관리자 (서명자)** | Tangem · Ledger · Trezor · Phantom · Solflare 등 (예: 2-of-3 멀티시그) | 서명 수수료용 소량 SOL만 보관 · 금고 생성, `SpendingLimit` 설정/해제, 본체 자금 승인 |
+| **회사 본체 금고** | Squads v4 **Vault PDA** (온체인 스마트 계정) | 회사 본체 USDC 보관 · 거래소나 거래처에서 이 주소로 직접 입금 |
+| **AI 운영 지갑** | **부두 지갑 (`Budu.app`)** | 소액 운영 USDC + 충전 가스비용 극소액 SOL · 정해진 `SpendingLimit` 주기 상한 안에서만 충전 |
+
+### 연결 순서 (`app.squads.so`)
+1. [`app.squads.so`](https://app.squads.so)에 회사 관리자 지갑을 연결해(WalletConnect QR · USB 하드웨어 · 브라우저 확장) 멀티시그 금고를 생성합니다.
+2. 생성된 **Vault 입금 주소**로 회사 USDC를 입금합니다.
+3. Squads의 **Spending Limits** 메뉴에서 `USDC` 한도를 만들고, **Member(사용 권한)**에 부두 지갑 주소를 등록합니다(부두 지갑에는 일반 멀티시그 투표·실행 권한을 주지 않습니다).
+4. 부두 앱(Mainnet) 왼쪽 메뉴의 **비즈니스** 화면에서 Squads **멀티시그 주소(`Multisig PDA`)**를 입력하고 **«한도 찾기» → «금고 연결»**을 누릅니다. 연결 이후에는 관리자 지갑을 꺼내지 않고도 부두 앱 안에서 한도 내 즉시 충전할 수 있습니다.
+
+---
+
+## 5. 온체인 실증 기록
 
 Devnet에서 부두 앱으로 직접 생성한 Squads v4 멀티시그 금고, Vault PDA, `SpendingLimit` 등록 트랜잭션과 `curl` 검증 명령은 [**Mainnet · Devnet 온체인 실행 기록**](Onchain-Proofs#2-devnet-squads-v4-비즈니스-금고-및-온체인-spendinglimit)에서 확인할 수 있습니다.
