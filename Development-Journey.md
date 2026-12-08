@@ -18,7 +18,7 @@
 
 1. **수작업 모니터링과 AI 자동화의 벽**: 한국 수출입 물량의 <strong>99.7%</strong>가 해운으로 오가고 체선·체화료(Demurrage) 부담이 크지만, 중소 해운·물류 실무자는 여전히 Port-MIS·터미널 선석표·선사·해양기상 사이트를 수작업으로 오갑니다. 이를 AI 에이전트로 자동화하려 해도 기관별 연동 공수와 민간 AIS·기상 API의 고가 월구독이 장벽이었습니다.
 2. **송금보다 증빙과 내부통제**: 국내외 스테이블코인 무역결제 실증 사례를 보면, 토큰 전송 기술보다 <strong>'어떤 거래가 어떤 예산과 승인 아래 일어났는지 감사·회계·분쟁 대응(SOF 등)으로 잇는 증빙 체계'</strong>가 실제 도입의 병목이었습니다.
-3. **백오피스 초소액 데이터 조달**: 거액 무역대금 결제는 외환 제도 정비가 더 필요하지만, AI 에이전트가 입항 판단을 위해 건당 <strong>0.06 USDC(약 85원)</strong>로 가공 브리핑이나 민간 데이터를 사 오는 영역은 기존 카드·PG 수수료로 성립하지 않아 `x402`와 솔라나가 바로 쓰일 수 있었습니다.
+3. **백오피스 초소액 데이터 조달**: 거액 무역대금 결제는 외환 제도 정비가 더 필요하지만, AI 에이전트가 입항 판단을 위해 호출당 초소액 종량제로 가공 브리핑이나 민간 데이터를 사 오는 영역은 기존 카드·PG 수수료로 성립하지 않아 `x402`와 솔라나가 바로 쓰일 수 있었습니다.
 
 ### 1.3 범위 정리 (`Kura` → `Budu`)
 
@@ -36,21 +36,21 @@
   <img src="https://raw.githubusercontent.com/wiki/dinggi5/budu/images/development-journey.svg" width="100%" alt="Kura에서 부두(Budu) v1.7까지의 개발 과정" />
 </p>
 
-정식 태그 릴리스(`v1.0.0` → `v1.6.0`)와 최신 `v1.7`(`main`)의 주요 변화입니다. 각 버전 링크에서 당시 릴리스 노트와 배포 파일을 확인할 수 있습니다.
+정식 태그 릴리스(`v1.0.0` → `v1.7.0`)의 주요 변화입니다. 각 버전 링크에서 당시 릴리스 노트와 배포 파일을 확인할 수 있습니다.
 
 | 버전&nbsp;·&nbsp;날짜 | 핵심 변화 |
 | :--- | :--- |
 | [**`v1.0.0`**](https://github.com/dinggi5/budu/releases/tag/v1.0.0)<br><sub>2026.11.27</sub> | 최초 공개 — 2프로세스 분리, Solana v0 4명령 직접 직렬화·역파서, 프로젝트 예산, 정산 온체인 확정·만료 환불, USDC·SOL 직접 송금, 2색·4단계 타이포 체계 |
 | [**`v1.0.1`**](https://github.com/dinggi5/budu/releases/tag/v1.0.1)&nbsp;–&nbsp;[**`v1.0.3`**](https://github.com/dinggi5/budu/releases/tag/v1.0.3)<br><sub>11.28&nbsp;–&nbsp;11.30</sub> | 네트워크별 한도, 승인 요청 바꿔치기 차단, 보관 파일 체인 확정·환불, Apple Developer ID 서명·공증 배포 스크립트([`release.sh`](https://github.com/dinggi5/budu/blob/main/scripts/release.sh)) 구축 |
-| [**`v1.1.0`**](https://github.com/dinggi5/budu/releases/tag/v1.1.0)&nbsp;–&nbsp;[**`v1.1.2`**](https://github.com/dinggi5/budu/releases/tag/v1.1.2)<br><sub>11.30&nbsp;–&nbsp;12.01</sub> | AI 에이전트별 Ed25519 키, Solana Offchain Message v0 서명 AI 예산(위임장), 조달 영수증, Claude Code · Codex · Antigravity 연동 |
+| [**`v1.1.0`**](https://github.com/dinggi5/budu/releases/tag/v1.1.0)&nbsp;–&nbsp;[**`v1.1.2`**](https://github.com/dinggi5/budu/releases/tag/v1.1.2)<br><sub>11.30&nbsp;–&nbsp;12.01</sub> | AI 에이전트별 Ed25519 키, Solana Offchain Message v0 서명 AI 예산(위임장), 조달 영수증, Antigravity · Claude Code · Codex 연동 |
 | [**`v1.2.0`**](https://github.com/dinggi5/budu/releases/tag/v1.2.0)&nbsp;–&nbsp;[**`v1.2.2`**](https://github.com/dinggi5/budu/releases/tag/v1.2.2)<br><sub>12.01&nbsp;–&nbsp;12.03</sub> | `Cache-Control` 응답 캐시([`saving.rs`](https://github.com/dinggi5/budu/blob/main/packages/budu-mcp/src/saving.rs))·절약액 집계, 입항 묶음 브리핑(`0.06 USDC`), 기하 갈매기 아이콘·구 부산기 블루·항만 버밀리온, 다중 계정 관리, `packages/` 구조 개편 |
 | [**`v1.3.0`**](https://github.com/dinggi5/budu/releases/tag/v1.3.0)&nbsp;–&nbsp;[**`v1.3.2`**](https://github.com/dinggi5/budu/releases/tag/v1.3.2)<br><sub>12.04&nbsp;–&nbsp;12.05</sub> | 결제 메모 위임장 해시, `did:web` 회사 도메인 증명, 무서버 웹 검증기([`Budu Verify`](https://dinggi5.github.io/budu/)), AI별 내역·캐시 격리, 계정 0 서명 설정 보호([`seal.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/seal.rs) · `wallet.enc` v4 AAD) |
 | [**`v1.3.3`**](https://github.com/dinggi5/budu/releases/tag/v1.3.3)&nbsp;–&nbsp;[**`v1.3.5`**](https://github.com/dinggi5/budu/releases/tag/v1.3.5)<br><sub>12.06&nbsp;–&nbsp;12.07</sub> | `budu-shared` 공유 크레이트 정식화, GitHub Actions CI, 기상청·국립해양조사원·해양수산부 실데이터 연동, `budu-port` 메인넷(PayAI), 전면 보안 감사, [`TERMS.md`](https://github.com/dinggi5/budu/blob/main/TERMS.md)·[`PRIVACY.md`](https://github.com/dinggi5/budu/blob/main/PRIVACY.md) |
 | [**`v1.4.0`**](https://github.com/dinggi5/budu/releases/tag/v1.4.0)&nbsp;–&nbsp;[**`v1.4.2`**](https://github.com/dinggi5/budu/releases/tag/v1.4.2)<br><sub>12.07&nbsp;–&nbsp;12.08</sub> | Squads v4 온체인 비즈니스 금고([`vault/protocol.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/vault/protocol.rs)), 위임장 헤더 최소 공개, 상시 방어 3종(연타·주소 고정 / 유사 주소 [`similar.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/similar.rs) / 외부 출처 추적 [`taint.rs`](https://github.com/dinggi5/budu/blob/main/packages/budu-mcp/src/taint.rs)), 거래처 주소록·빈 토큰 계정 회수·표시 통화 |
 | [**`v1.5.0`**](https://github.com/dinggi5/budu/releases/tag/v1.5.0)&nbsp;–&nbsp;[**`v1.5.1`**](https://github.com/dinggi5/budu/releases/tag/v1.5.1)<br><sub>12.08</sub> | Windows 정식 지원·CI 매트릭스·NSIS 설치본 자동 빌드, Windows 코드 서명 정책 수립, 보유 SPL·Token-2022(PYUSD·USDG) fail-closed 송금, Ed25519 서명 검증 앱 내 자동 업데이트([`updater.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/updater.rs)) |
 | [**`v1.5.2`**](https://github.com/dinggi5/budu/releases/tag/v1.5.2)&nbsp;–&nbsp;[**`v1.5.3`**](https://github.com/dinggi5/budu/releases/tag/v1.5.3)<br><sub>12.08</sub> | 서명 전 동일 슬롯 시뮬레이션([`simulate.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/simulate.rs)), 성공 후 정산(`Pay-on-Success`), 원천 메타 영수증(`source_hash` · `verify_url`), X25519·SHA-256 기밀 첨부([`biz_memo.rs`](https://github.com/dinggi5/budu/blob/main/packages/budu-shared/src/biz_memo.rs)) 및 검증기 9항목 복호화, **Solana Mainnet x402 실결제 및 Squads v4 금고 실충전 완료** |
-| [**`v1.6.0`**](https://github.com/dinggi5/budu/releases/tag/v1.6.0)<br><sub>12.08</sub> | `budu-port` x402 수수료(10%) 원장·공급사 정산([`ledger.mjs`](https://github.com/dinggi5/budu/blob/main/packages/budu-port/lib/ledger.mjs)), 무역·항만 데이터 디렉터리([`directory.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/directory.rs)), 선박·항차·`B/L` 무역 경비 정산서 및 더존·QuickBooks·CargoWise ERP 전표([`receipt/erp.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/receipt/erp.rs)), 4개 아코디언 도움말, 기술·보안 위키 구축 |
-| [**`v1.7`**](https://github.com/dinggi5/budu/commits/main)<br><sub>12.08&nbsp;·&nbsp;main</sub> | `budu-port` Cloud Run 상시 HTTPS 대응 · 공공 원본 3종(`/wave`·`/tide`·`/congestion`) 무료 분리 및 가공 입항·체선 리스크 브리핑(`/busan-arrival-brief`), GitHub Pages 체험 웹 자동 배포, `Antigravity` 우선 노출 및 메인넷/데브넷 UI 강화 |
+| [**`v1.6.0`**](https://github.com/dinggi5/budu/releases/tag/v1.6.0)<br><sub>12.08</sub> | `budu-port` x402 수수료(10%) 원장·공급사 정산([`ledger.mjs`](https://github.com/dinggi5/budu/blob/main/packages/budu-port/lib/ledger.mjs)), 무역·항만 데이터 디렉터리([`directory.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/directory.rs)), 선박·항차·`B/L` 무역 경비 정산서 및 더존·QuickBooks·CargoWise ERP 전표([`receipt/erp.rs`](https://github.com/dinggi5/budu/blob/main/src-tauri/src/receipt/erp.rs)), 4개 아코디언 도움말, 공식 위키 구축 |
+| [**`v1.7.0`**](https://github.com/dinggi5/budu/releases/tag/v1.7.0)<br><sub>12.09</sub> | `budu-port` Cloud Run 상시 HTTPS 운영 · 공공 원본 3종(`/wave`·`/tide`·`/congestion`) 무료 분리 및 가공 입항·체선 리스크 브리핑(`/busan-arrival-brief`), GitHub Pages 체험 웹 자동 배포, `Antigravity` 우선 노출 및 메인넷/데브넷 UI 강화 |
 
 ---
 

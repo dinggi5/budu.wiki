@@ -85,7 +85,7 @@ sequenceDiagram
 | :--- | :--- | :--- |
 | **데스크톱 앱 코어** | Tauri 2 · Rust (`src-tauri/`) | 암호화 키 저장, 한도·위임장·설정 보호, 트랜잭션 직렬화·검증·시뮬레이션·서명, Squads v4 금고, 자동 업데이트 |
 | **UI 프런트엔드** | React 19 · TypeScript · Tailwind CSS 4 · Vite (`src/`) | 표시와 입력 전용(금액·상태 판정은 `src/lib/ledger.ts` 단일화) |
-| **MCP 서버** | Rust · `rmcp` stdio (`packages/budu-mcp/`) | Claude Code · Codex · Antigravity 연동, 402 해석, 캐시, 리다이렉트·출처 오염 가드 |
+| **MCP 서버** | Rust · `rmcp` stdio (`packages/budu-mcp/`) | Antigravity · Claude Code · Codex 연동, 402 해석, 캐시, 리다이렉트·출처 오염 가드 |
 | **공유 크레이트** | Rust (`packages/budu-shared/`) | `~/.budu` 파일 규격, 에이전트 서명·원천 증빙, X25519 기밀 메모, 솔라나 RPC·시뮬레이션 |
 | **데이터 게이트웨이** | Node.js · Express 5 · `@x402/express` (`packages/budu-port/`) | 부산항 실데이터(기상청·국립해양조사원·해양수산부), Pay-on-Success, 메타 영수증 |
 | **무서버 웹 검증기** | Vanilla ES Modules · WebCrypto Ed25519/X25519 (`docs/`) | GitHub Pages 정적 배포, CSP `script-src 'self'`, 브라우저 직접 RPC·도메인 검증 및 로컬 복호화 |
@@ -111,7 +111,7 @@ budu/
 │   ├── vault/                  Squads v4 PDA · Borsh 직렬화 · SpendingLimit 충전
 │   ├── send/, reclaim/         직접 송금(SOL · SPL · Token-2022) · 빈 토큰 계정 회수
 │   ├── keys.rs, wallet/        BIP-39 → SLIP-0010 Ed25519, Argon2id + AES-256-GCM (v4 AAD)
-│   ├── connect/                Claude Code · Codex · Antigravity 자동 연결 (macOS/Windows)
+│   ├── connect/                Antigravity · Claude Code · Codex 자동 연결 (macOS/Windows)
 │   ├── updater.rs              Ed25519 서명 검증 자동 업데이트 · FINANCE_GATE 상호 배제
 │   └── confirm.rs              온체인 정산 확정(finalized 기준) 및 미정산 환불
 ├── packages/

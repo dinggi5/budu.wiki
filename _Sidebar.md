@@ -14,7 +14,7 @@
 
 #### 보안 · 감사 · 검증
 - [보안 모델 · 다층 방어 · 한계](Security-Model)
-- [공격 시나리오 19종 검증](Security-Test-Matrix)
+- [공격 시나리오 검증](Security-Test-Matrix)
 - [위임장 · 기밀 암호화 · 웹 검증기](Identity-Verification-and-Privacy)
 
 #### 개발 · 빌드 · 배포
