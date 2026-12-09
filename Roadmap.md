@@ -116,6 +116,10 @@
   </tbody>
 </table>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dinggi5/budu/main/.github/readme/revenue-model.svg" width="100%" alt="부두 수익 구조" />
+</p>
+
 ---
 
 ## 5. 규제 대응 및 단계별 상용화
@@ -158,6 +162,10 @@
     </tr>
   </tbody>
 </table>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dinggi5/budu/main/.github/readme/regulatory-roadmap.svg" width="100%" alt="부두 규제 대응 및 단계별 상용화" />
+</p>
 
 ### 현재 단계에서 하지 않는 것 (명시적 경계)
 - **수탁 · 환전 미수행**: 운영사가 사용자 개인키나 가상자산을 대신 보관하지 않으며, 원화 입출금·환전(오프램프)을 직접 중개하지 않습니다.
