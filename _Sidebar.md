@@ -3,8 +3,8 @@
 - [**홈 (문서 안내)**](Home)
 
 #### 개요 · 사업 · 실증
-- [로드맵 및 사업 전략](Roadmap)
 - [개발 과정 (구상 → 실현)](Development-Journey)
+- [로드맵 및 사업 전략](Roadmap)
 - [Mainnet · Devnet 온체인 기록](Onchain-Proofs)
 
 #### 시스템 구조 · 결제
