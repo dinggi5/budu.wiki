@@ -31,10 +31,10 @@
 
 | 목적 | 추천 순서 |
 | :--- | :--- |
-| **심사위원 · 사업 검토** | [로드맵 및 사업 전략](Roadmap) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) → [개발 과정 (구상 → 실현)](Development-Journey) |
-| **기업 도입 · 재무 담당자** | [Squads v4 온체인 금고](Squads-v4-Vault) → [위임장 · 기밀 암호화 · 웹 검증기](Identity-Verification-and-Privacy) → [부두 웹 검증기 직접 열기](https://dinggi5.github.io/budu/) |
-| **개발자 · 아키텍처 검토** | [시스템 아키텍처 & 신뢰 경계](Architecture) → [x402 결제 · 시뮬레이션 · 정산](x402-Payment-and-Settlement) → [개발 · CI 검증 · 배포 및 서명](Build-and-Release) |
-| **보안 · 감사 검토** | [보안 모델 · 다층 방어 · 한계](Security-Model) → [공격 시나리오 검증 (B01–B19)](Security-Test-Matrix) → [위임장 · 기밀 암호화 · 웹 검증기](Identity-Verification-and-Privacy) |
+| **사업 검토** | [로드맵 및 사업 전략](Roadmap) → [Mainnet · Devnet 온체인 실행 기록](Onchain-Proofs) → [개발 과정 (구상 → 실현)](Development-Journey) |
+| **기업 도입** | [Squads v4 온체인 금고](Squads-v4-Vault) → [위임장 · 기밀 암호화 · 웹 검증기](Identity-Verification-and-Privacy) → [부두 웹 검증기 직접 열기](https://dinggi5.github.io/budu/) |
+| **아키텍처 검토** | [시스템 아키텍처 & 신뢰 경계](Architecture) → [x402 결제 · 시뮬레이션 · 정산](x402-Payment-and-Settlement) → [개발 · CI 검증 · 배포 및 서명](Build-and-Release) |
+| **보안 검토** | [보안 모델 · 다층 방어 · 한계](Security-Model) → [공격 시나리오 검증 (B01–B19)](Security-Test-Matrix) → [위임장 · 기밀 암호화 · 웹 검증기](Identity-Verification-and-Privacy) |
 
 ---
 

@@ -17,12 +17,37 @@
 
 ## 2. 재사용 가능한 코어 구조
 
-| 계층 | 현재 구현 | 확장 시 재사용 방식 |
-| :--- | :--- | :--- |
-| **지갑&nbsp;·&nbsp;결제&nbsp;·&nbsp;증빙** | `Budu.app` · `budu-mcp` · `x402` V2 · Squads v4 금고 · `Budu Verify` 9항목 | 부산항 전용 하드코딩이 아닌 범용 x402 결제·통제·증빙 코어로 모든 해운·무역 API에 그대로 적용 |
-| **게이트웨이&nbsp;(`budu-port`)** | Cloud Run 상시 HTTPS · 공공 원본 3종 무료 분리 및 가공 브리핑 · `Pay-on-Success` · 수수료(10%) 원장 및 정산 | 국제 항만 코드(`UN/LOCODE`) 기준으로 부산항(`KRPUS`)과 동일한 구조로 국내 주요 항만(광양·인천항) 및 해외 주요 항만(`SGSIN`·`NLRTM`) 허브를 추가 |
-| **데이터&nbsp;디렉터리** | 국제 항만 코드(`UN/LOCODE`) 기반 로컬 우선 JSON v1 · 도메인 확인 | 부산항(`KRPUS`) 외 국내 주요 항만 및 싱가포르(`SGSIN`) · 로테르담(`NLRTM`) 등 해외 항만 파트너 JSON 즉시 편입 |
-| **무역&nbsp;경비&nbsp;·&nbsp;ERP** | 선박·항차·`B/L` 태그 · 더존/QuickBooks/CargoWise 전표 · 인쇄용 HTML 정산서 | 해운·포워더 표준(`선박 · 항차 · B/L`)을 그대로 유지한 채 다항만·다법인 정산 및 팀 통합 ERP 연계로 확장 |
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="175" nowrap>계층</th>
+      <th align="left">현재 구현</th>
+      <th align="left">확장 시 재사용 방식</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td nowrap><strong>지갑 · 결제 · 증빙</strong></td>
+      <td><code>Budu.app</code> · <code>budu-mcp</code> · <code>x402</code> V2 · Squads v4 금고 · <code>Budu Verify</code> 9항목</td>
+      <td>부산항 전용 하드코딩이 아닌 범용 x402 결제·통제·증빙 코어로 모든 해운·무역 API에 그대로 적용</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>게이트웨이 (<code>budu-port</code>)</strong></td>
+      <td>Cloud Run 상시 HTTPS · 공공 원본 3종 무료 분리 및 가공 브리핑 · <code>Pay-on-Success</code> · 수수료(10%) 원장 및 정산</td>
+      <td>국제 항만 코드(<code>UN/LOCODE</code>) 기준으로 부산항(<code>KRPUS</code>)과 동일한 구조로 국내 주요 항만(광양·인천항) 및 해외 주요 항만(<code>SGSIN</code>·<code>NLRTM</code>) 허브를 추가</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>데이터 디렉터리</strong></td>
+      <td>국제 항만 코드(<code>UN/LOCODE</code>) 기반 로컬 우선 JSON v1 · 도메인 확인</td>
+      <td>부산항(<code>KRPUS</code>) 외 국내 주요 항만 및 싱가포르(<code>SGSIN</code>) · 로테르담(<code>NLRTM</code>) 등 해외 항만 파트너 JSON 즉시 편입</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>무역 경비 · ERP</strong></td>
+      <td>선박·항차·<code>B/L</code> 태그 · 더존/QuickBooks/CargoWise 전표 · 인쇄용 HTML 정산서</td>
+      <td>해운·포워더 표준(<code>선박 · 항차 · B/L</code>)을 그대로 유지한 채 다항만·다법인 정산 및 팀 통합 ERP 연계로 확장</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -59,12 +84,37 @@
 
 ## 4. 수익 모델 (게이트웨이 원장 기준)
 
-| 구분 | 수수료 · 과금 정책 | 역할 |
-| :--- | :--- | :--- |
-| **공공&nbsp;원본&nbsp;데이터**<br><sub>`/wave` · `/tide` · `/congestion`</sub> | **무료 (`0 USDC`) · 수수료 0%** | 공공데이터 활용 원칙 준수 · 무료 진입로 |
-| **가공&nbsp;데이터&nbsp;(직영)**<br><sub>`/busan-arrival-brief` 외</sub> | **상품별 건당 차등 과금 · 100% 부두 직영 매출** | 다중 원천 융합 · 분석 깊이에 따라 차등 단가 적용 |
-| **민간&nbsp;파트너&nbsp;API**<br><sub>게이트웨이 입점</sub> | 등록 무료 · 성사 거래 기본 **10%** (도메인 인증 시 첫 `100 USDC` · 90일 **0%**) · 구매자 추가 수수료 **0원** | 민간 AIS · IoT · 통관 컴플라이언스 생태계 확장 |
-| **Team&nbsp;·&nbsp;Enterprise**<br><sub>Open-Core B2B</sub> | 팀 중앙 정책 · 2인 결재 · 통합 감사·ERP 구독 | 중견·대기업 해운·포워더 반복 매출 |
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="185" nowrap>구분</th>
+      <th align="left">수수료 · 과금 정책</th>
+      <th align="left">역할</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td nowrap><strong>공공 원본 데이터</strong><br><sub><code>/wave</code> · <code>/tide</code> · <code>/congestion</code></sub></td>
+      <td><strong>무료 (<code>0 USDC</code>) · 수수료 0%</strong></td>
+      <td>공공데이터 활용 원칙 준수 · 무료 진입로</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>가공 데이터 (직영)</strong><br><sub><code>/busan-arrival-brief</code> 외</sub></td>
+      <td><strong>상품별 건당 차등 과금 · 100% 부두 직영 매출</strong></td>
+      <td>다중 원천 융합 · 분석 깊이에 따라 차등 단가 적용</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>민간 파트너 API</strong><br><sub>게이트웨이 입점</sub></td>
+      <td>등록 무료 · 성사 거래 기본 <strong>10%</strong> (도메인 인증 시 첫 <code>100 USDC</code> · 90일 <strong>0%</strong>) · 구매자 추가 수수료 <strong>0원</strong></td>
+      <td>민간 AIS · IoT · 통관 컴플라이언스 생태계 확장</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>Team · Enterprise</strong><br><sub>Open-Core B2B</sub></td>
+      <td>팀 중앙 정책 · 2인 결재 · 통합 감사·ERP 구독</td>
+      <td>중견·대기업 해운·포워더 반복 매출</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -72,12 +122,42 @@
 
 부두는 운영사가 개인키나 고객 자금을 보관·중개하지 않는 **비수탁 로컬 소프트웨어 지갑**입니다. 법 개정을 기다리지 않고 현행법 안에서 즉시 쓸 수 있는 **부산항 소액 데이터 API 조달과 회계·감사 증빙**에서 출발해, 국내 외환·스테이블코인 제도가 열리는 속도에 맞춰 결제 자산과 항만·정산 범위를 단계적으로 넓힙니다.
 
-| 단계 | 결제 수단 · 적용 범위 | 규제 대응 · 역할 경계 | 전환 조건 |
-| :--- | :--- | :--- | :--- |
-| **0단계&nbsp;·&nbsp;지금**<br><sub>현행법 구현 완료</sub> | 무료 공공 데이터 · 개방형 `x402` 초소액 데이터 API 구매 · 내부 지출 통제 · 더존/QuickBooks/CargoWise ERP 전표 | 운영사 비수탁 소프트웨어(개인키·자금 보관 및 원화 환전 미수행). 거액 무역대금 송금·오프램프를 다루지 않음 | **구현 완료** (`Budu.app` · `budu-port` · `Budu Verify`) |
-| **1단계&nbsp;·&nbsp;부산항&nbsp;집중**<br><sub>실증 · 현행법</sub> | **부산항(`KRPUS`) 해운·포워더 실무자 파일럿** · 가공 입항 브리핑 · 민간 AIS·해양기상 파트너 API 입점(`did:web` 도메인 검증 · 10% 중계) | 현행법 내 비수탁 지출 통제·소액 API·ERP 증빙으로 현장 PMF 검증(국내 법인 원화 온램프 전 단계에서도 해외 지사·글로벌 선사는 USDC 즉시 활용) | 부산항 실무자 파일럿 · 민간 파트너 API 디렉터리 |
-| **2단계&nbsp;·&nbsp;외환&nbsp;연계&nbsp;·&nbsp;항만&nbsp;확장**<br><sub>외환·이전업 정비</sub> | 국내 중소 해운·무역사의 법인 금고 충전·정산 및 국내 주요 항만(광양·인천항)·해외 주요 항만(`SGSIN`·`NLRTM`) 확장 | 외국환거래법 개정(법률 제21714호) 하위 법령·가상자산이전업 체계에 맞춰 <strong>인가 금융기관·라이선스 커스터디(온/오프램프)</strong>와 연동. 부두는 비수탁 통제·증빙 레이어 유지 · KYB/LEI 확장 | 하위 법령 정비 · 인가 파트너 제휴 · 법률 자문 |
-| **3단계&nbsp;·&nbsp;법제화&nbsp;후**<br><sub>원화 스테이블코인</sub> | **규제형 원화 스테이블코인** 기반 국내 항만·해운 API 상용 결제 및 무역 부대비용 정산 | 이미 구현된 SPL·Token-2022 토큰 처리, `x402` 결제 자산 확장 구조, 원화 환산 ERP 전표에 규제형 원화 민트만 추가해 코어 재설계 없이 점진 전환 | 디지털자산기본법 시행 · 규제형 원화 스테이블코인 발행 |
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="185" nowrap>단계</th>
+      <th align="left">결제 수단 · 적용 범위</th>
+      <th align="left">규제 대응 · 역할 경계</th>
+      <th align="left" width="175">전환 조건</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td nowrap><strong>0단계 · 지금</strong><br><sub>현행법 구현 완료</sub></td>
+      <td>무료 공공 데이터 · 개방형 <code>x402</code> 초소액 데이터 API 구매 · 내부 지출 통제 · 더존/QuickBooks/CargoWise ERP 전표</td>
+      <td>운영사 비수탁 소프트웨어(개인키·자금 보관 및 원화 환전 미수행). 거액 무역대금 송금·오프램프를 다루지 않음</td>
+      <td><strong>구현 완료</strong> (<code>Budu.app</code> · <code>budu-port</code> · <code>Budu Verify</code>)</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>1단계 · 부산항 집중</strong><br><sub>실증 · 현행법</sub></td>
+      <td><strong>부산항(<code>KRPUS</code>) 해운·포워더 실무자 파일럿</strong> · 가공 입항 브리핑 · 민간 AIS·해양기상 파트너 API 입점(<code>did:web</code> 도메인 검증 · 10% 중계)</td>
+      <td>현행법 내 비수탁 지출 통제·소액 API·ERP 증빙으로 현장 PMF 검증(국내 법인 원화 온램프 전 단계에서도 해외 지사·글로벌 선사는 USDC 즉시 활용)</td>
+      <td>부산항 실무자 파일럿 · 민간 파트너 API 디렉터리</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>2단계 · 외환·항만 확장</strong><br><sub>외환·이전업 정비</sub></td>
+      <td>국내 중소 해운·무역사의 법인 금고 충전·정산 및 국내 주요 항만(광양·인천항)·해외 주요 항만(<code>SGSIN</code>·<code>NLRTM</code>) 확장</td>
+      <td>외국환거래법 개정(법률 제21714호) 하위 법령·가상자산이전업 체계에 맞춰 <strong>인가 금융기관·라이선스 커스터디(온/오프램프)</strong>와 연동. 부두는 비수탁 통제·증빙 레이어 유지 · KYB/LEI 확장</td>
+      <td>하위 법령 정비 · 인가 파트너 제휴 · 법률 자문</td>
+    </tr>
+    <tr>
+      <td nowrap><strong>3단계 · 원화 스테이블코인</strong><br><sub>법제화 후</sub></td>
+      <td><strong>규제형 원화 스테이블코인</strong> 기반 국내 항만·해운 API 상용 결제 및 무역 부대비용 정산</td>
+      <td>이미 구현된 SPL·Token-2022 토큰 처리, <code>x402</code> 결제 자산 확장 구조, 원화 환산 ERP 전표에 규제형 원화 민트만 추가해 코어 재설계 없이 점진 전환</td>
+      <td>디지털자산기본법 시행 · 규제형 원화 스테이블코인 발행</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 현재 단계에서 하지 않는 것 (명시적 경계)
 - **수탁 · 환전 미수행**: 운영사가 사용자 개인키나 가상자산을 대신 보관하지 않으며, 원화 입출금·환전(오프램프)을 직접 중개하지 않습니다.
